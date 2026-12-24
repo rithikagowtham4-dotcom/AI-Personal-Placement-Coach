@@ -1,0 +1,57 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+frontend/dist/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# User-uploaded files
+uploads/
+backend/uploads/
+
+# Temporary files and backups
+*.bak
+*.tmp
+fix_ats.py
+connect_ats.py
+update_ats_history.py
+
+# IDE
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Local backups and development outputs
+*.backup.*
+*.before_*.bak
+*_output.txt
+
+# Root-level development scripts
+connect_ats.py
+update_ats_app.py
+update_ats_history.py
+
+# Duplicate root-level component
+/ATSAnalyzer.jsx
+
+# Python development backups
+*_backup.py
+*_before_*.py
+*_old.py
+*_copy.py
