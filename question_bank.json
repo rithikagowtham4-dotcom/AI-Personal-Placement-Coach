@@ -1,0 +1,1034 @@
+[
+  {
+    "skill": "NumPy",
+    "question": "What is a NumPy array?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A NumPy array is a multidimensional data structure used for efficient numerical operations.",
+    "explanation": "NumPy arrays provide efficient storage and operations for numerical data."
+  },
+  {
+    "skill": "NumPy",
+    "question": "What is the difference between a Python list and a NumPy array?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Python lists can store different data types, while NumPy arrays are designed for efficient numerical computation and generally contain elements of the same data type.",
+    "explanation": "NumPy arrays provide optimized numerical operations and vectorization."
+  },
+  {
+    "skill": "NumPy",
+    "question": "What is NumPy vectorization?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Vectorization performs operations on entire arrays without explicitly writing Python loops for each element.",
+    "explanation": "Vectorized operations are usually faster because NumPy performs the underlying operations efficiently."
+  },
+  {
+    "skill": "NumPy",
+    "question": "What is broadcasting in NumPy?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Broadcasting allows NumPy to perform operations on arrays with compatible different shapes.",
+    "explanation": "Broadcasting automatically adjusts compatible array dimensions during arithmetic operations."
+  },
+  {
+    "skill": "NumPy",
+    "question": "How do you find the shape of a NumPy array?",
+    "question_type": "coding",
+    "difficulty": "easy",
+    "expected_answer": "Use the shape attribute, for example array.shape.",
+    "explanation": "The shape attribute returns the dimensions of a NumPy array."
+  },
+  {
+    "skill": "NumPy",
+    "question": "Explain the difference between NumPy reshape() and resize().",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "reshape changes the shape of an array without changing its data while resize changes the array size and can modify the original array.",
+    "explanation": "reshape changes dimensions while resize changes the number of elements."
+  },
+  {
+    "skill": "NumPy",
+    "question": "Explain how vectorization improves numerical computation performance in NumPy.",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Vectorization performs operations on entire arrays using optimized NumPy implementations instead of explicit Python loops, which improves performance.",
+    "explanation": "NumPy operations are implemented using optimized low-level code."
+  },
+  {
+    "skill": "NumPy",
+    "question": "How do you create a NumPy array from a Python list?",
+    "question_type": "coding",
+    "difficulty": "easy",
+    "expected_answer": "Use numpy.array() to convert a Python list into a NumPy array, for example np.array([1, 2, 3]).",
+    "explanation": "The numpy.array() function creates a NumPy array from compatible Python sequences such as lists."
+  },
+  {
+    "skill": "NumPy",
+    "question": "What does the dtype attribute of a NumPy array represent?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "The dtype attribute specifies the data type of the elements stored in a NumPy array.",
+    "explanation": "NumPy arrays generally store elements using a specific data type, such as int64 or float64."
+  },
+  {
+    "skill": "NumPy",
+    "question": "What is the difference between np.mean() and np.sum()?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "np.sum() calculates the total of array elements, while np.mean() calculates their average.",
+    "explanation": "Sum adds the values together, while mean divides the sum by the number of elements."
+  },
+  {
+    "skill": "NumPy",
+    "question": "What does the axis parameter control in NumPy operations?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "The axis parameter specifies the dimension along which a NumPy operation is performed.",
+    "explanation": "For a two-dimensional array, axis 0 generally operates down rows and axis 1 operates across columns."
+  },
+  {
+    "skill": "NumPy",
+    "question": "Explain why NumPy arrays are generally more efficient than Python lists for large numerical computations.",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "NumPy arrays store data efficiently using homogeneous data types and perform vectorized operations through optimized low-level implementations, reducing Python loop overhead.",
+    "explanation": "NumPy is optimized for numerical computation and can perform operations on entire arrays using efficient low-level code."
+  },
+  {
+    "skill": "NumPy",
+    "question": "Given a NumPy array with shape (3, 4), what will its shape become after reshape(4, 3), and when is reshape possible?",
+    "question_type": "coding",
+    "difficulty": "hard",
+    "expected_answer": "The shape becomes (4, 3). Reshape is possible when the new shape contains the same total number of elements as the original array.",
+    "explanation": "A (3, 4) array has 12 elements, and (4, 3) also contains 12 elements, so the reshape is valid."
+  },
+  {
+    "skill": "Pandas",
+    "question": "What is a Pandas DataFrame?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A Pandas DataFrame is a two-dimensional labeled data structure with rows and columns.",
+    "explanation": "A DataFrame is commonly used to store and analyze tabular data such as CSV or Excel data."
+  },
+  {
+    "skill": "Pandas",
+    "question": "How do you read a CSV file using Pandas?",
+    "question_type": "coding",
+    "difficulty": "easy",
+    "expected_answer": "Use pandas.read_csv() to read a CSV file into a DataFrame, for example pd.read_csv('data.csv').",
+    "explanation": "The read_csv() function loads comma-separated data into a Pandas DataFrame."
+  },
+  {
+    "skill": "Pandas",
+    "question": "What is the difference between loc and iloc in Pandas?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "loc selects data using labels, while iloc selects data using integer positions.",
+    "explanation": "loc is label-based indexing and iloc is position-based indexing."
+  },
+  {
+    "skill": "Pandas",
+    "question": "How can you handle missing values in a Pandas DataFrame?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Missing values can be handled using methods such as dropna() to remove them and fillna() to replace them with appropriate values.",
+    "explanation": "The appropriate method depends on the dataset and whether removing or replacing missing values is more suitable."
+  },
+  {
+    "skill": "Pandas",
+    "question": "Explain how groupby() is used in Pandas and give a practical example.",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "groupby() groups rows based on one or more columns and allows aggregate operations such as sum, mean, count, or max on each group.",
+    "explanation": "For example, sales data can be grouped by product or region and the total sales can then be calculated for each group."
+  },
+  {
+    "skill": "Pandas",
+    "question": "How would you efficiently combine two Pandas DataFrames using a common column?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Use pandas.merge() to combine DataFrames based on one or more common columns, choosing an appropriate join type such as inner, left, right, or outer.",
+    "explanation": "merge() is useful for combining related datasets using a shared key, similar to joins in SQL."
+  },
+  {
+    "skill": "Scikit-learn",
+    "question": "What is Scikit-learn?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Scikit-learn is a Python machine learning library that provides tools for preprocessing, model training, prediction, and evaluation.",
+    "explanation": "Scikit-learn provides commonly used machine learning algorithms and utilities for building ML workflows."
+  },
+  {
+    "skill": "Scikit-learn",
+    "question": "What is the purpose of train_test_split() in Scikit-learn?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "train_test_split() divides a dataset into training and testing subsets so that a machine learning model can be trained and evaluated on separate data.",
+    "explanation": "Separating training and testing data helps measure how well a model generalizes to unseen data."
+  },
+  {
+    "skill": "Scikit-learn",
+    "question": "What is feature scaling and why is it important in machine learning?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Feature scaling transforms numerical features to comparable ranges so that features with larger values do not disproportionately influence certain machine learning algorithms.",
+    "explanation": "Scaling is especially important for algorithms such as KNN, SVM, and gradient-based models."
+  },
+  {
+    "skill": "Scikit-learn",
+    "question": "What is the difference between fit(), predict(), and transform() in Scikit-learn?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "fit() learns parameters from training data, predict() generates predictions using a trained model, and transform() applies a learned data transformation to data.",
+    "explanation": "These methods form the basis of many Scikit-learn preprocessing and machine learning workflows."
+  },
+  {
+    "skill": "Scikit-learn",
+    "question": "What is overfitting and how can you reduce it in a Scikit-learn machine learning model?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Overfitting occurs when a model learns the training data too closely and performs poorly on unseen data. It can be reduced using techniques such as cross-validation, regularization, simpler models, feature selection, or more training data.",
+    "explanation": "The goal is to improve generalization rather than simply increasing training accuracy."
+  },
+  {
+    "skill": "Scikit-learn",
+    "question": "What is cross-validation and why is it useful when evaluating a machine learning model?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Cross-validation repeatedly splits the available data into training and validation portions to evaluate a model across multiple splits. It provides a more reliable estimate of model performance and helps detect overfitting.",
+    "explanation": "K-fold cross-validation is a common approach where the data is divided into K folds and each fold is used for validation in turn."
+  },
+  {
+    "skill": "Deep Learning",
+    "question": "What is deep learning?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Deep learning is a branch of machine learning that uses neural networks with multiple layers to learn patterns from data.",
+    "explanation": "Deep learning models can automatically learn useful representations from large and complex datasets."
+  },
+  {
+    "skill": "Deep Learning",
+    "question": "What is a neural network?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A neural network is a machine learning model composed of interconnected neurons arranged in layers that learn patterns from data.",
+    "explanation": "Neural networks typically contain an input layer, one or more hidden layers, and an output layer."
+  },
+  {
+    "skill": "Deep Learning",
+    "question": "What is an activation function and why is it used in neural networks?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "An activation function introduces non-linearity into a neural network so that it can learn complex patterns from data.",
+    "explanation": "Common activation functions include ReLU, sigmoid, and tanh."
+  },
+  {
+    "skill": "Deep Learning",
+    "question": "What is backpropagation in a neural network?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Backpropagation calculates how much each model parameter contributed to the prediction error and uses gradients to update the parameters during training.",
+    "explanation": "Backpropagation works with an optimization algorithm such as gradient descent to minimize the loss function."
+  },
+  {
+    "skill": "Deep Learning",
+    "question": "What is the vanishing gradient problem and how can it affect deep neural networks?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "The vanishing gradient problem occurs when gradients become extremely small during backpropagation, causing early layers of a deep network to learn very slowly or stop learning effectively.",
+    "explanation": "Techniques such as ReLU activations, proper initialization, batch normalization, and suitable architectures can help reduce this problem."
+  },
+  {
+    "skill": "Deep Learning",
+    "question": "What is the difference between an epoch, batch, and iteration during neural network training?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "An epoch is one complete pass through the training dataset, a batch is a subset of training samples processed together, and an iteration is one parameter update using one batch.",
+    "explanation": "For example, if a dataset contains 1000 samples and the batch size is 100, one epoch contains 10 iterations."
+  },
+  {
+    "skill": "PyTorch",
+    "question": "What is PyTorch?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "PyTorch is an open-source machine learning framework used for building and training machine learning and deep learning models.",
+    "explanation": "PyTorch provides tensors, automatic differentiation, neural network modules, and tools for training deep learning models."
+  },
+  {
+    "skill": "PyTorch",
+    "question": "What is a tensor in PyTorch?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A tensor is a multidimensional data structure used in PyTorch to store and perform operations on numerical data.",
+    "explanation": "PyTorch tensors are similar to NumPy arrays and can also be used with GPU acceleration."
+  },
+  {
+    "skill": "PyTorch",
+    "question": "What is autograd in PyTorch?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Autograd is PyTorch's automatic differentiation system that tracks operations on tensors and calculates gradients needed for model training.",
+    "explanation": "Gradients calculated by autograd are used by optimization algorithms to update model parameters."
+  },
+  {
+    "skill": "PyTorch",
+    "question": "What are Dataset and DataLoader used for in PyTorch?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Dataset represents and accesses the training data, while DataLoader loads the data in batches and can shuffle it during model training.",
+    "explanation": "Together they provide an efficient way to prepare and iterate over training and validation data."
+  },
+  {
+    "skill": "PyTorch",
+    "question": "What is the purpose of model.train() and model.eval() in PyTorch?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "model.train() puts the model into training mode, while model.eval() puts it into evaluation mode. This affects layers such as dropout and batch normalization.",
+    "explanation": "The correct mode should be selected during training and evaluation so these layers behave appropriately."
+  },
+  {
+    "skill": "PyTorch",
+    "question": "Explain the basic steps of training a neural network in PyTorch.",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "The basic steps are to load data, define the model, choose a loss function and optimizer, perform a forward pass, calculate the loss, call backward() to calculate gradients, update parameters using the optimizer, and repeat for multiple epochs.",
+    "explanation": "This training loop is the core workflow used to optimize neural network parameters in PyTorch."
+  },
+  {
+    "skill": "Git",
+    "question": "What is Git?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Git is a distributed version control system used to track changes in files and collaborate on software projects.",
+    "explanation": "Git allows developers to maintain project history and work safely with different versions of code."
+  },
+  {
+    "skill": "Git",
+    "question": "What is the purpose of git commit?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "git commit saves staged changes as a new snapshot in the Git repository history.",
+    "explanation": "A commit records a set of changes along with a commit message."
+  },
+  {
+    "skill": "Git",
+    "question": "What is the difference between git add and git commit?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "git add places selected changes into the staging area, while git commit records the staged changes in the repository history.",
+    "explanation": "The typical workflow is to modify files, stage them with git add, and then create a commit using git commit."
+  },
+  {
+    "skill": "Git",
+    "question": "What is a Git branch and why is it useful?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A Git branch is an independent line of development that allows developers to work on features or changes without directly modifying another branch.",
+    "explanation": "Branches help developers isolate features, fixes, and experiments before merging them into another branch."
+  },
+  {
+    "skill": "Git",
+    "question": "What is the difference between git merge and git rebase?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "git merge combines the histories of two branches and can create a merge commit, while git rebase moves or reapplies commits onto another base commit to create a more linear history.",
+    "explanation": "Both integrate changes, but they produce different commit histories and should be chosen according to the project's workflow."
+  },
+  {
+    "skill": "Git",
+    "question": "What is a merge conflict in Git and how can you resolve it?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "A merge conflict occurs when Git cannot automatically combine conflicting changes from different branches. It can be resolved by inspecting the conflicting files, choosing the correct changes, removing conflict markers, staging the files, and completing the merge.",
+    "explanation": "Conflicts commonly occur when different branches modify the same lines of a file."
+  },
+  {
+    "skill": "Docker",
+    "question": "What is Docker?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Docker is a platform used to package applications and their dependencies into containers so they can run consistently across different environments.",
+    "explanation": "Docker containers package an application with the dependencies it needs, making deployment more consistent."
+  },
+  {
+    "skill": "Docker",
+    "question": "What is a Docker container?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A Docker container is a lightweight isolated environment that contains an application and its dependencies and runs using a Docker image.",
+    "explanation": "Containers provide isolation while sharing the host operating system kernel."
+  },
+  {
+    "skill": "Docker",
+    "question": "What is the difference between a Docker image and a Docker container?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A Docker image is a read-only template containing the application and its dependencies, while a Docker container is a running instance created from an image.",
+    "explanation": "Think of an image as the blueprint and a container as the running instance."
+  },
+  {
+    "skill": "Docker",
+    "question": "What is a Dockerfile and why is it used?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A Dockerfile is a text file containing instructions used to automatically build a Docker image.",
+    "explanation": "It defines the base image, dependencies, files, commands, ports, and other configuration needed to build an image."
+  },
+  {
+    "skill": "Docker",
+    "question": "How would you containerize a FastAPI application?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Create a Dockerfile with a Python base image, install the application dependencies, copy the project files, expose the required port, and start the FastAPI application with Uvicorn.",
+    "explanation": "A typical FastAPI container needs Python dependencies, application code, a network port, and a command to start Uvicorn."
+  },
+  {
+    "skill": "Docker",
+    "question": "What is Docker Compose and when would you use it?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Docker Compose is a tool used to define and run multiple Docker containers as a single application using a configuration file.",
+    "explanation": "It is useful when an application has multiple services such as a backend, database, and frontend."
+  },
+  {
+    "skill": "TensorFlow",
+    "question": "What is TensorFlow?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "TensorFlow is an open-source machine learning framework used to build and train machine learning and deep learning models.",
+    "explanation": "TensorFlow provides tools and libraries for creating, training, evaluating, and deploying machine learning models."
+  },
+  {
+    "skill": "TensorFlow",
+    "question": "What is a tensor in TensorFlow?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A tensor is a multidimensional data structure used by TensorFlow to represent and process numerical data.",
+    "explanation": "Tensors are the fundamental data objects used in TensorFlow computations and can represent scalars, vectors, matrices, and higher-dimensional data."
+  },
+  {
+    "skill": "TensorFlow",
+    "question": "What is Keras in TensorFlow?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Keras is a high-level API in TensorFlow used to build, train, evaluate, and deploy deep learning models.",
+    "explanation": "Keras provides a simple and convenient interface for creating neural networks using TensorFlow."
+  },
+  {
+    "skill": "TensorFlow",
+    "question": "What is a TensorFlow model?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A TensorFlow model is a computational structure that contains layers and parameters used to learn patterns from data and make predictions.",
+    "explanation": "A model can be created using TensorFlow and Keras layers, trained with data, and then evaluated or used for predictions."
+  },
+  {
+    "skill": "TensorFlow",
+    "question": "What is the purpose of compile() in a TensorFlow Keras model?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "The compile() method configures a Keras model for training by specifying the optimizer, loss function, and evaluation metrics.",
+    "explanation": "Before training a Keras model, compile() is used to define how the model should learn and how its performance should be measured."
+  },
+  {
+    "skill": "TensorFlow",
+    "question": "What is the difference between training and evaluation in TensorFlow?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Training updates the model parameters using data, a loss function, and an optimizer, while evaluation measures the trained model's performance on data without updating its parameters.",
+    "explanation": "During training the model learns by updating its weights. During evaluation the learned model is tested to measure how well it performs."
+  },
+  {
+    "skill": "Python",
+    "question": "What is a Python variable?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A variable is a name used to store or reference a value in memory.",
+    "explanation": "Variables allow programs to store and reuse data."
+  },
+  {
+    "skill": "Python",
+    "question": "What is the difference between a list and a tuple?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A list is mutable and can be changed after creation. A tuple is immutable and cannot be changed after creation.",
+    "explanation": "Lists use square brackets and tuples commonly use parentheses."
+  },
+  {
+    "skill": "Python",
+    "question": "What is the purpose of a Python function?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A function is a reusable block of code that performs a specific task. It can accept parameters and return a value.",
+    "explanation": "Functions improve code reuse, readability and modularity."
+  },
+  {
+    "skill": "Python",
+    "question": "What is the difference between == and is in Python?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "The == operator compares values for equality. The is operator checks whether two references point to the same object.",
+    "explanation": "Value equality and object identity are different concepts."
+  },
+  {
+    "skill": "Python",
+    "question": "What is exception handling in Python?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Exception handling manages runtime errors using try and except blocks. The finally block can execute cleanup code whether an exception occurs or not.",
+    "explanation": "Exception handling prevents unexpected errors from terminating a program without controlled handling."
+  },
+  {
+    "skill": "SQL",
+    "question": "What is SQL?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "SQL stands for Structured Query Language. It is used to create, retrieve, update and delete data in relational databases.",
+    "explanation": "SQL is commonly used to communicate with relational database systems."
+  },
+  {
+    "skill": "SQL",
+    "question": "What is the difference between WHERE and HAVING?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "WHERE filters rows before grouping. HAVING filters groups after GROUP BY is applied.",
+    "explanation": "WHERE is used for row conditions and HAVING is used for aggregate group conditions."
+  },
+  {
+    "skill": "SQL",
+    "question": "What is a primary key?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A primary key uniquely identifies each row in a table. It must contain unique values and cannot be NULL.",
+    "explanation": "A table has one primary key constraint, which may contain one or multiple columns."
+  },
+  {
+    "skill": "SQL",
+    "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "INNER JOIN returns matching rows from both tables. LEFT JOIN returns all rows from the left table and matching rows from the right table, using NULL when there is no match.",
+    "explanation": "The main difference is whether unmatched left-table rows are retained."
+  },
+  {
+    "skill": "SQL",
+    "question": "What is database normalization?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "Normalization organizes relational database tables to reduce data redundancy and improve data integrity. It uses normal forms such as 1NF, 2NF and 3NF.",
+    "explanation": "Normalization helps avoid update, insertion and deletion anomalies."
+  },
+  {
+    "skill": "Machine Learning",
+    "question": "What is machine learning?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Machine learning is a branch of artificial intelligence that enables computers to learn patterns from data and make predictions or decisions without being explicitly programmed for every task.",
+    "explanation": "Machine learning uses data and algorithms to learn patterns."
+  },
+  {
+    "skill": "Machine Learning",
+    "question": "What is supervised learning?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Supervised learning trains a model using labeled data, where input examples have known output labels or target values.",
+    "explanation": "Classification and regression are common supervised learning tasks."
+  },
+  {
+    "skill": "Machine Learning",
+    "question": "What is the difference between classification and regression?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Classification predicts discrete categories or class labels. Regression predicts continuous numerical values.",
+    "explanation": "The type of target variable determines whether a task is classification or regression."
+  },
+  {
+    "skill": "Machine Learning",
+    "question": "What is overfitting?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Overfitting occurs when a model learns the training data too closely, including noise, and performs poorly on unseen data.",
+    "explanation": "Regularization, cross-validation and more training data can help reduce overfitting."
+  },
+  {
+    "skill": "Machine Learning",
+    "question": "What is the purpose of splitting data into training and testing sets?",
+    "question_type": "technical",
+    "difficulty": "hard",
+    "expected_answer": "The training set is used to fit the model. The testing set evaluates performance on unseen data and helps estimate how well the model generalizes.",
+    "explanation": "Testing on separate data helps identify poor generalization and overfitting."
+  },
+  {
+    "skill": "API Testing",
+    "question": "What is API testing, and which aspects of an API should be validated?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "API testing checks an API directly by sending requests and validating responses. Important checks include HTTP status codes, response body and schema, headers, authentication, input validation, error handling, and response time.",
+    "explanation": "API testing verifies the behavior and reliability of endpoints independently of the user interface."
+  },
+  {
+    "skill": "AWS",
+    "question": "What is the difference between an AWS EC2 instance and an S3 bucket?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "EC2 provides virtual compute capacity for running applications and operating systems. S3 is object storage used to store and retrieve files or other objects in buckets. EC2 is compute; S3 is storage.",
+    "explanation": "EC2 runs workloads, while S3 stores objects such as images, backups, and documents."
+  },
+  {
+    "skill": "Algorithms",
+    "question": "What is the time complexity of binary search, and why does it require sorted data?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Binary search takes O(log n) time because it halves the remaining search interval at each step. The data must be sorted so the algorithm can determine which half may contain the target.",
+    "explanation": "Binary search repeatedly discards half of the search space."
+  },
+  {
+    "skill": "Apache Spark",
+    "question": "What is Apache Spark, and why is it used for large-scale data processing?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Apache Spark is a distributed data-processing engine. It splits work across a cluster and supports batch processing, SQL, streaming, and machine learning. Its execution model can cache data in memory to speed up iterative workloads.",
+    "explanation": "Spark distributes processing across multiple machines and supports several data workloads."
+  },
+  {
+    "skill": "Automation Testing",
+    "question": "What is automation testing, and when is it more useful than manual testing?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Automation testing uses scripts and tools to execute test cases and compare actual results with expected results. It is especially useful for repetitive regression tests, frequent releases, and stable workflows. Exploratory usability checks may still need manual testing.",
+    "explanation": "Automation improves repeatability and speed for suitable repeated tests; it does not eliminate manual testing."
+  },
+  {
+    "skill": "Business Analysis",
+    "question": "What does a business analyst do when translating a business problem into a software requirement?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A business analyst understands stakeholder goals, studies the current process, gathers and clarifies requirements, documents functional and non-functional needs, resolves conflicts, and validates that the proposed solution addresses the business problem.",
+    "explanation": "The role connects business needs with requirements that a delivery team can implement and verify."
+  },
+  {
+    "skill": "C",
+    "question": "What is the difference between a pointer and an ordinary variable in C?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "An ordinary variable stores a value. A pointer stores the memory address of another object. The pointer can be dereferenced to access or modify the value at that address, provided it points to valid memory.",
+    "explanation": "Pointers store addresses, enabling indirect memory access and operations such as dynamic allocation."
+  },
+  {
+    "skill": "C++",
+    "question": "What is the difference between a class and an object in C++?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A class is a user-defined type that describes data members and member functions. An object is a particular instance of that class, with its own state.",
+    "explanation": "A class defines a blueprint; an object is an instance created from it."
+  },
+  {
+    "skill": "CI/CD",
+    "question": "What do continuous integration and continuous delivery mean in a software pipeline?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Continuous integration frequently merges code changes and runs automated builds and tests to detect problems early. Continuous delivery keeps validated changes ready for release through an automated pipeline; deployment to production may still require approval.",
+    "explanation": "CI validates integrated changes; CD automates preparing or delivering validated software."
+  },
+  {
+    "skill": "CSS",
+    "question": "What is the CSS box model?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "The CSS box model describes an element as content surrounded by padding, border, and margin. These layers affect the space an element occupies. With content-box, width applies to content; with border-box, declared width includes padding and border.",
+    "explanation": "Understanding the box model helps control element dimensions and spacing."
+  },
+  {
+    "skill": "Cloud Computing",
+    "question": "What is the difference between IaaS, PaaS, and SaaS?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "IaaS provides infrastructure such as virtual machines and networking; the customer manages the operating system and applications. PaaS provides a managed platform for deploying applications. SaaS provides a complete application for end users.",
+    "explanation": "The models differ in how much of the technology stack the cloud provider manages."
+  },
+  {
+    "skill": "Communication",
+    "question": "How would you explain a technical problem to a non-technical stakeholder?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "I would first explain the impact in plain language, avoid unnecessary jargon, give a concrete example, describe available options and trade-offs, and confirm understanding. I would separate known facts from estimates.",
+    "explanation": "Effective technical communication adapts detail to the audience and focuses on impact and decisions."
+  },
+  {
+    "skill": "Computer Vision",
+    "question": "What is the difference between image classification, object detection, and image segmentation?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Image classification assigns a label to an image. Object detection identifies and locates individual objects, usually with bounding boxes. Image segmentation assigns labels to pixels or regions, providing more precise object boundaries.",
+    "explanation": "These tasks provide increasing levels of spatial detail: image label, object locations, and pixel-level regions."
+  },
+  {
+    "skill": "Cybersecurity",
+    "question": "What is the principle of least privilege?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Least privilege means giving each user, process, or service only the permissions needed to perform its task, for only as long as needed. It limits the damage that can result from mistakes or compromised accounts.",
+    "explanation": "Reducing unnecessary permissions reduces the attack surface and limits potential impact."
+  },
+  {
+    "skill": "Data Cleaning",
+    "question": "How would you handle missing values and duplicate records in a dataset?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "I would inspect the amount and pattern of missingness, determine whether records are duplicated, and understand the business meaning before changing data. Depending on the case, I may remove duplicates, impute values, flag missingness, or exclude rows, then validate the results.",
+    "explanation": "Cleaning decisions should be based on data meaning, not blindly replacing or deleting values."
+  },
+  {
+    "skill": "Data Structures",
+    "question": "When would you choose a hash table instead of an array for lookup operations?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A hash table is useful for key-based lookup and typically offers average O(1) insertion, deletion, and lookup. An array is useful for indexed access and compact sequential storage, with O(1) access by index but generally O(n) search by value.",
+    "explanation": "Choose based on the operations needed; hash tables trade extra memory and ordering considerations for fast key lookup."
+  },
+  {
+    "skill": "Data Visualization",
+    "question": "How do you choose an appropriate chart for a dataset?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Choose based on the question: line charts for trends over time, bar charts for category comparisons, scatter plots for relationships, and histograms for distributions. Use clear labels, sensible scales, and avoid visual effects that distort comparisons.",
+    "explanation": "The chart should make the analytical question easy to answer without misleading the viewer."
+  },
+  {
+    "skill": "Data Warehousing",
+    "question": "What is a data warehouse, and how is it different from an operational database?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A data warehouse integrates historical data from multiple sources for reporting and analysis. Operational databases are optimized for day-to-day transactions such as inserts and updates, while warehouses are designed for analytical queries across larger datasets.",
+    "explanation": "Warehouses support analytics; operational databases support transaction processing."
+  },
+  {
+    "skill": "Django",
+    "question": "What is Django's Model-View-Template architecture?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Django uses models to represent and manage data, views to handle requests and application logic, and templates to render presentation. URL routing maps incoming paths to views. Django's terminology is often described as MVT.",
+    "explanation": "MVT separates data, request handling, and presentation concerns."
+  },
+  {
+    "skill": "ETL",
+    "question": "What are the three stages of an ETL pipeline?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Extract obtains data from source systems. Transform cleans, validates, combines, or reshapes it. Load writes the prepared data into a target system such as a data warehouse.",
+    "explanation": "ETL moves data from sources into an analytical destination after applying required transformations."
+  },
+  {
+    "skill": "Embedded Systems",
+    "question": "What makes a system an embedded system?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "An embedded system is a computing system built into a larger device to perform a specific function. It often has constraints on memory, power, cost, timing, and reliability, and may interact directly with sensors or actuators.",
+    "explanation": "Embedded systems combine software and hardware for a defined device-level purpose."
+  },
+  {
+    "skill": "Excel",
+    "question": "What is the difference between VLOOKUP and XLOOKUP in Excel?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "VLOOKUP searches the first column of a table and returns a value from a specified column to its right. XLOOKUP can search in one range and return from another range, supports left or right lookups, and provides a built-in not-found result.",
+    "explanation": "XLOOKUP is more flexible; VLOOKUP is limited by its first-column search design."
+  },
+  {
+    "skill": "FastAPI",
+    "question": "What is dependency injection in FastAPI, and how is Depends used?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Dependency injection lets a path operation declare reusable requirements such as a database session, authentication check, or shared service. FastAPI's Depends tells the framework to resolve that dependency and pass its result to the endpoint.",
+    "explanation": "Depends helps share setup and validation logic while keeping endpoints easier to test."
+  },
+  {
+    "skill": "Generative AI",
+    "question": "What is generative AI, and how does it differ from a traditional classification model?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Generative AI models learn patterns in training data and produce new content such as text, images, or code. A classification model typically assigns an input to one or more predefined classes rather than generating a new content sequence.",
+    "explanation": "Generation creates outputs; classification selects labels from defined categories."
+  },
+  {
+    "skill": "HTML",
+    "question": "What is the purpose of semantic HTML elements such as header, nav, main, and article?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Semantic elements describe the meaning and structure of page content. They improve accessibility, help assistive technologies interpret a page, and make markup easier for developers and tools to understand.",
+    "explanation": "Semantic HTML communicates the role of content rather than using generic containers for everything."
+  },
+  {
+    "skill": "IoT",
+    "question": "Describe the basic flow of data in an Internet of Things system.",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A sensor or device collects data, a controller or gateway may process it, and the data is sent over a network to a server or cloud platform. An application can display the data or send commands back to actuators.",
+    "explanation": "An IoT system connects physical devices, communication, data processing, and applications."
+  },
+  {
+    "skill": "Java",
+    "question": "What is the difference between an interface and an abstract class in Java?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "An interface defines a contract that classes can implement, and a class can implement multiple interfaces. An abstract class can hold instance state, constructors, concrete methods, and abstract methods; a class can extend only one class.",
+    "explanation": "Interfaces support multiple contracts; abstract classes provide a shared base with state or implementation."
+  },
+  {
+    "skill": "JavaScript",
+    "question": "What is the difference between let, const, and var in JavaScript?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "var is function-scoped and can be redeclared in the same scope. let is block-scoped and can be reassigned but not redeclared in the same scope. const is block-scoped and cannot be reassigned after initialization, though an object it references may still be mutated.",
+    "explanation": "The main differences concern scope, redeclaration, and reassignment."
+  },
+  {
+    "skill": "Kubernetes",
+    "question": "What is a Kubernetes Pod?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A Pod is the smallest deployable unit in Kubernetes. It contains one or more closely related containers that share network identity and can share storage. Containers in a Pod are scheduled together on the same node.",
+    "explanation": "Kubernetes manages Pods as the units that host application containers."
+  },
+  {
+    "skill": "LLMs",
+    "question": "What is a large language model, and what does tokenization do?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A large language model is a neural network trained on large text datasets to predict and generate token sequences. Tokenization converts text into smaller units such as words, subwords, or characters that the model can process as token IDs.",
+    "explanation": "LLMs process token sequences; tokenization converts text into the model's input units."
+  },
+  {
+    "skill": "Linux",
+    "question": "What is the difference between an absolute path and a relative path in Linux?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "An absolute path starts from the root directory, represented by /. A relative path is interpreted from the current working directory. For example, /home/user/file.txt is absolute, while documents/file.txt may be relative.",
+    "explanation": "Absolute paths have a fixed root-based location; relative paths depend on the current directory."
+  },
+  {
+    "skill": "MQTT",
+    "question": "What are publishers, subscribers, and brokers in MQTT?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A publisher sends messages to a topic on an MQTT broker. The broker receives messages and forwards them to clients subscribed to matching topics. This publish-subscribe model decouples senders from receivers.",
+    "explanation": "The broker routes topic-based messages between publishers and subscribers."
+  },
+  {
+    "skill": "Manual Testing",
+    "question": "What information should a good manual test case contain?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A useful test case includes an ID or title, objective, preconditions, test data, clear execution steps, expected result, and actual result or status. It should be specific enough for another tester to reproduce.",
+    "explanation": "A test case makes verification repeatable and its outcome traceable."
+  },
+  {
+    "skill": "Microcontrollers",
+    "question": "What is a microcontroller, and how is it different from a general-purpose computer?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A microcontroller integrates a processor, memory, and input/output peripherals on one chip for controlling a specific device or process. A general-purpose computer is designed for a wider range of applications and typically has more resources.",
+    "explanation": "Microcontrollers are compact controllers designed for dedicated embedded tasks."
+  },
+  {
+    "skill": "NLP",
+    "question": "What is the purpose of text tokenization in natural language processing?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Tokenization splits text into units such as sentences, words, or subwords. These units are used by later NLP steps and models for tasks such as classification, search, and language generation.",
+    "explanation": "Tokenization converts raw text into manageable units for processing."
+  },
+  {
+    "skill": "Natural Language Processing",
+    "question": "What is named entity recognition in natural language processing?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Named entity recognition identifies and classifies spans of text that refer to entities such as people, organizations, locations, dates, or quantities.",
+    "explanation": "NER extracts structured entity information from unstructured text."
+  },
+  {
+    "skill": "Network Security",
+    "question": "What is the difference between encryption and hashing?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Encryption transforms data so it can be recovered with the appropriate decryption key. Hashing maps data to a fixed-size digest and is designed to be one-way. Encryption protects confidentiality; hashing supports integrity checks and password verification when used with a suitable password-hashing scheme.",
+    "explanation": "Encryption is reversible with a key; secure hashing is not intended to be reversed."
+  },
+  {
+    "skill": "Networking",
+    "question": "What is the difference between a switch and a router?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A switch typically connects devices within a local network and forwards frames using MAC addresses. A router connects different networks and forwards packets using IP addresses.",
+    "explanation": "Switches connect devices within networks; routers move traffic between networks."
+  },
+  {
+    "skill": "OOP",
+    "question": "Explain encapsulation and why it is useful in object-oriented programming.",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Encapsulation bundles data with the methods that operate on it and controls access to internal state. It helps protect invariants, reduces unwanted dependencies, and exposes a clear public interface.",
+    "explanation": "Encapsulation limits direct access to implementation details and helps maintain valid object state."
+  },
+  {
+    "skill": "OpenCV",
+    "question": "What is OpenCV commonly used for, and what is an image represented as in OpenCV?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "OpenCV is a computer vision library used for image and video processing, feature detection, and related tasks. An image is commonly represented as a NumPy array; a color image loaded with the default convention uses BGR channel order.",
+    "explanation": "OpenCV provides image-processing operations and represents image pixels in arrays."
+  },
+  {
+    "skill": "Operating Systems",
+    "question": "What is the difference between a process and a thread?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A process is an executing program with its own address space and resources. A thread is an execution path within a process; threads in the same process share memory and resources but have their own stack and execution state.",
+    "explanation": "Processes provide isolation; threads enable concurrent work within a process."
+  },
+  {
+    "skill": "PostgreSQL",
+    "question": "What is a primary key, and how does a foreign key differ in PostgreSQL?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A primary key uniquely identifies each row in a table and cannot contain NULL values. A foreign key references a candidate or primary key in another or the same table and enforces referential integrity.",
+    "explanation": "Primary keys identify rows; foreign keys enforce valid relationships between rows."
+  },
+  {
+    "skill": "Power BI",
+    "question": "What is the difference between a calculated column and a measure in Power BI?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A calculated column is computed row by row and stored in the data model during refresh. A measure is evaluated at query time based on the current filter context and is commonly used for aggregations in visuals.",
+    "explanation": "Columns store row-level results; measures calculate context-dependent results."
+  },
+  {
+    "skill": "Problem Solving",
+    "question": "How would you approach solving a programming problem you have never seen before?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "I would clarify the input, output, constraints, and edge cases; work through a small example; choose a suitable approach and data structure; estimate time and space complexity; implement it; and test normal, boundary, and invalid cases.",
+    "explanation": "A structured approach reduces assumptions and catches errors before submission."
+  },
+  {
+    "skill": "REST API",
+    "question": "What constraints or principles characterize a RESTful API?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A REST-style API uses resources identified by URLs, a uniform interface commonly using HTTP methods, stateless requests, and representations such as JSON. Proper status codes and resource-oriented design make the API predictable.",
+    "explanation": "REST emphasizes resource-based interactions and stateless communication over HTTP."
+  },
+  {
+    "skill": "React",
+    "question": "What is the purpose of state in a React component?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "State stores data that can change over time and affects what a component renders. Updating state through the appropriate setter tells React to render the component again with the new state.",
+    "explanation": "State lets a component respond to user actions and changing application data."
+  },
+  {
+    "skill": "Requirements Analysis",
+    "question": "What is the difference between a functional requirement and a non-functional requirement?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A functional requirement describes a behavior or service the system must provide. A non-functional requirement describes a quality or constraint, such as performance, security, availability, usability, or scalability.",
+    "explanation": "Functional requirements describe what the system does; non-functional requirements describe how well or under what constraints."
+  },
+  {
+    "skill": "Responsive Design",
+    "question": "What is responsive web design, and how do media queries help?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Responsive design adapts a layout to different screen sizes and device capabilities. CSS media queries apply styles when conditions such as viewport width are met, often alongside flexible layouts and responsive images.",
+    "explanation": "Media queries allow layout rules to change for different viewport conditions."
+  },
+  {
+    "skill": "Security Fundamentals",
+    "question": "What is multi-factor authentication, and why is it stronger than a password alone?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Multi-factor authentication requires evidence from at least two different factor categories, such as something the user knows, has, or is. A stolen password alone is then insufficient to authenticate.",
+    "explanation": "MFA reduces the risk of account compromise from password theft."
+  },
+  {
+    "skill": "Selenium",
+    "question": "What is Selenium WebDriver used for in software testing?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Selenium WebDriver automates browser interaction. Test code can locate elements, click buttons, enter text, navigate pages, and verify browser-based application behavior across supported browsers.",
+    "explanation": "WebDriver enables automated end-to-end testing through real browser interactions."
+  },
+  {
+    "skill": "Sensors",
+    "question": "What is the difference between an analog sensor output and a digital sensor output?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "An analog sensor produces a continuously varying signal representing a measured quantity, often requiring an analog-to-digital converter. A digital sensor provides data in digital form, sometimes through a protocol such as I2C or SPI.",
+    "explanation": "Analog outputs vary continuously; digital sensors communicate discrete digital values."
+  },
+  {
+    "skill": "Software Testing",
+    "question": "What is the difference between unit testing, integration testing, and system testing?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Unit testing checks a small component in isolation. Integration testing checks interactions between components or services. System testing evaluates the complete integrated application against its requirements.",
+    "explanation": "The tests operate at different scopes, from individual units to the whole system."
+  },
+  {
+    "skill": "Spring Boot",
+    "question": "What problem does Spring Boot solve for Java application development?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Spring Boot simplifies creating Spring applications by providing auto-configuration, starter dependencies, and embedded servers. This reduces setup work and helps developers build and run applications with less manual configuration.",
+    "explanation": "Spring Boot streamlines Spring application setup and deployment."
+  },
+  {
+    "skill": "Statistics",
+    "question": "What is the difference between mean, median, and mode, and when is median useful?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Mean is the arithmetic average, median is the middle value after sorting, and mode is the most frequent value. Median is often more representative for skewed distributions or data containing extreme outliers.",
+    "explanation": "The median is resistant to extreme values compared with the mean."
+  },
+  {
+    "skill": "TCP/IP",
+    "question": "What is the difference between TCP and UDP?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "TCP is connection-oriented and provides reliable, ordered byte-stream delivery using mechanisms such as acknowledgements and retransmission. UDP is connectionless and has lower protocol overhead but does not guarantee delivery or ordering.",
+    "explanation": "TCP prioritizes reliable ordered delivery; UDP provides a simpler datagram service."
+  },
+  {
+    "skill": "Tableau",
+    "question": "What is the difference between a dimension and a measure in Tableau?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Dimensions are fields used to categorize or segment data, such as region or product. Measures are typically quantitative fields that can be aggregated, such as sales or profit.",
+    "explanation": "Dimensions define groupings; measures provide values to analyze."
+  },
+  {
+    "skill": "Transformers",
+    "question": "What is the role of self-attention in a Transformer model?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "Self-attention lets each token compute weighted relationships with other tokens in the sequence. This allows the model to build context-aware representations and capture dependencies without processing tokens strictly one at a time.",
+    "explanation": "Self-attention helps a Transformer relate information across a sequence."
+  },
+  {
+    "skill": "Troubleshooting",
+    "question": "Describe a systematic process for troubleshooting a technical issue.",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Reproduce the issue, gather symptoms and logs, identify recent changes, narrow down possible causes, test one hypothesis at a time, apply a fix, and verify the result. Document the cause and prevention steps.",
+    "explanation": "A systematic process avoids random changes and makes the root cause easier to identify."
+  },
+  {
+    "skill": "Vector Databases",
+    "question": "What is a vector database, and why is it used in semantic search systems?",
+    "question_type": "technical",
+    "difficulty": "medium",
+    "expected_answer": "A vector database stores vector embeddings and supports similarity search, often using nearest-neighbor methods. A semantic search system converts content and queries into embeddings and retrieves items with similar vector representations.",
+    "explanation": "Vector databases retrieve semantically similar items based on embeddings rather than only exact keyword matches."
+  }
+]

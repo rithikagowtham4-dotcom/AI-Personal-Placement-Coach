@@ -1,11 +1,13 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends
 from sqlalchemy.orm import Session
 import os
+from uuid import uuid4
 
 from backend.app.services.resume_parser import extract_text_from_pdf
 from backend.app.services.skill_extractor import extract_skills
 from backend.app.database.connection import SessionLocal
 from backend.app.models.resume2 import Resume
+from backend.app.models.student import Student
 from backend.app.models.skill import ResumeSkill
 
 
@@ -33,6 +35,7 @@ def get_db():
 @router.post("/upload")
 async def upload_resume(
     file: UploadFile = File(...),
+    student_id: int = Form(...),
     db: Session = Depends(get_db)
 ):
 
@@ -43,14 +46,20 @@ async def upload_resume(
             detail="Only PDF resumes are allowed"
         )
 
-    # For now, we will use student ID 1
-    # Later, this will come from logged-in user authentication
-    student_id = 1
+    student = db.query(Student).filter(
+        Student.id == student_id
+    ).first()
+
+    if not student:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
 
     # Create file path
     file_path = os.path.join(
         UPLOAD_DIR,
-        file.filename
+        f"{student_id}_{uuid4().hex}.pdf"
     )
 
     # Save uploaded PDF

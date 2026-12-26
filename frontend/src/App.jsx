@@ -21,9 +21,9 @@ import {
 } from "lucide-react";
 import "./App.css";
 import ATSAnalyzer from "./ATSAnalyzer";
+import Registration from "./Registration";
 
 const API = "http://127.0.0.1:8000";
-const STUDENT_ID = 1;
 
 const ROLE_OPTIONS = [
   // Data and Analytics
@@ -232,11 +232,13 @@ async function apiGet(path) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(
+    const error = new Error(
       typeof data.detail === "string"
         ? data.detail
         : "Unable to load data."
     );
+    error.status = response.status;
+    throw error;
   }
 
   return data;
@@ -316,6 +318,12 @@ function getSkillNames(items) {
 }
 
 export default function App() {
+  const [studentId, setStudentId] = useState(() => {
+    const savedId = localStorage.getItem("placement_student_id");
+    const id = Number(savedId);
+    return Number.isInteger(id) && id > 0 ? id : null;
+  });
+
   const [activePage, setActivePage] = useState("Dashboard");
 
   const [profile, setProfile] = useState(null);
@@ -359,16 +367,21 @@ export default function App() {
 
   // Load all role-dependent dashboard information.
   const loadDashboard = useCallback(async () => {
+    if (!studentId) {
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError("");
 
     try {
       const results = await Promise.allSettled([
-        apiGet(`/profile/${STUDENT_ID}`),
-        apiGet(`/readiness/${STUDENT_ID}`),
-        apiGet(`/skills/progress/${STUDENT_ID}`),
-        apiGet(`/skills/roadmap/${STUDENT_ID}`),
-        apiGet(`/skills/gap/${STUDENT_ID}`),
+        apiGet(`/profile/${studentId}`),
+        apiGet(`/readiness/${studentId}`),
+        apiGet(`/skills/progress/${studentId}`),
+        apiGet(`/skills/roadmap/${studentId}`),
+        apiGet(`/skills/gap/${studentId}`),
       ]);
 
       if (results[0].status === "fulfilled") {
@@ -407,7 +420,13 @@ export default function App() {
       }
 
       const failed = results.filter(
-        (item) => item.status === "rejected"
+        (item, index) =>
+          item.status === "rejected" &&
+          !(
+            index >= 2 &&
+            item.reason?.status === 404 &&
+            item.reason?.message === "Resume not found"
+          )
       );
 
       if (failed.length === results.length) {
@@ -424,7 +443,7 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [studentId]);
 
   useEffect(() => {
     loadDashboard();
@@ -459,7 +478,7 @@ export default function App() {
       };
 
       const response = await fetch(
-        `${API}/profile/${STUDENT_ID}`,
+        `${API}/profile/${studentId}`,
         {
           method: "PUT",
           headers: {
@@ -516,6 +535,7 @@ export default function App() {
     try {
       const formData = new FormData();
       formData.append("file", selectedResume);
+    formData.append("student_id", String(studentId));
 
       const response = await fetch(`${API}/resume/upload`, {
         method: "POST",
@@ -563,7 +583,7 @@ export default function App() {
 
     try {
       const data = await apiGet(
-        `/practice/next/${STUDENT_ID}/${encodeURIComponent(skill)}`
+        `/practice/next/${studentId}/${encodeURIComponent(skill)}`
       );
 
       const id = Number(data.question_id ?? data.id);
@@ -611,7 +631,7 @@ export default function App() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            student_id: STUDENT_ID,
+            student_id: studentId,
             question_id: question.question_id,
             submitted_answer: answer.trim(),
           }),
@@ -654,7 +674,7 @@ export default function App() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          student_id: STUDENT_ID,
+          student_id: studentId,
           interview_type: interviewType,
           question_count: Number(interviewCount),
         }),
@@ -762,7 +782,7 @@ export default function App() {
   // Load previous mock interview sessions.
   const loadInterviewHistory = async () => {
     try {
-      const data = await apiGet(`/interviews/history/${STUDENT_ID}`);
+      const data = await apiGet(`/interviews/history/${studentId}`);
       setInterviewHistory(
         Array.isArray(data) ? data : data.sessions || data.history || []
       );
@@ -833,6 +853,17 @@ export default function App() {
     "Mock Interview": "Mock Interview",
     Profile: "Student Profile",
   }[activePage];
+
+  if (!studentId) {
+    return (
+      <Registration
+        onRegistered={(id) => {
+          localStorage.setItem("placement_student_id", String(id));
+          setStudentId(id);
+        }}
+      />
+    );
+  }
 
   return (
     <div style={styles.page}>
@@ -1368,7 +1399,7 @@ export default function App() {
   key={selectedRole}
   resumeId={uploadedResumeId}
   targetRole={selectedRole}
-  studentId={STUDENT_ID}
+  studentId={studentId}
 />
 
                 {/* READINESS AND RECOMMENDATIONS */}

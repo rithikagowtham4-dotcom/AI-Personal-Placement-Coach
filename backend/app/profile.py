@@ -1,7 +1,9 @@
-from pydantic import BaseModel
 from typing import List
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, Field
+from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.app.database.connection import SessionLocal
@@ -9,15 +11,15 @@ from backend.app.models.student import Student
 
 
 class StudentProfile(BaseModel):
-    name: str
-    email: str
-    degree: str
-    branch: str
-    year: int
-    cgpa: float
+    name: str = Field(min_length=1, max_length=100)
+    email: str = Field(min_length=3, max_length=150)
+    degree: str = Field(min_length=1, max_length=100)
+    branch: str = Field(min_length=1, max_length=150)
+    year: int = Field(ge=1, le=5)
+    cgpa: float = Field(ge=0, le=10)
     skills: List[str]
-    target_role: str
-    target_company: str
+    target_role: str = Field(min_length=1, max_length=100)
+    target_company: str = Field(min_length=1, max_length=100)
 
 
 router = APIRouter(
@@ -35,48 +37,21 @@ def get_db():
         db.close()
 
 
-# CREATE PROFILE
-@router.post("/")
-def create_profile(
-    profile: StudentProfile,
-    db: Session = Depends(get_db)
-):
-    student = Student(
-        name=profile.name,
-        email=profile.email,
-        degree=profile.degree,
-        branch=profile.branch,
-        year=profile.year,
-        cgpa=profile.cgpa,
-        skills=", ".join(profile.skills),
-        target_role=profile.target_role,
-        target_company=profile.target_company
-    )
-
-    db.add(student)
-    db.commit()
-    db.refresh(student)
-
-    return {
-        "message": "Student profile saved successfully",
-        "student_id": student.id,
-        "profile": profile
-    }
-
-
-# GET PROFILE
-@router.get("/{student_id}")
-def get_profile(
-    student_id: int,
-    db: Session = Depends(get_db)
-):
-    student = db.query(Student).filter(Student.id == student_id).first()
+def get_student_or_404(db: Session, student_id: int):
+    student = db.query(Student).filter(
+        Student.id == student_id
+    ).first()
 
     if not student:
-        return {
-            "message": "Student profile not found"
-        }
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Student profile not found"
+        )
 
+    return student
+
+
+def profile_response(student):
     return {
         "student_id": student.id,
         "name": student.name,
@@ -85,58 +60,133 @@ def get_profile(
         "branch": student.branch,
         "year": student.year,
         "cgpa": student.cgpa,
-        "skills": student.skills.split(", "),
+        "skills": [
+            skill.strip()
+            for skill in student.skills.split(",")
+            if skill.strip()
+        ],
         "target_role": student.target_role,
         "target_company": student.target_company
     }
 
 
-# UPDATE PROFILE
+@router.post("/", status_code=status.HTTP_201_CREATED)
+def create_profile(
+    profile: StudentProfile,
+    db: Session = Depends(get_db)
+):
+    email = profile.email.strip().lower()
+
+    existing = db.query(Student).filter(
+        func.lower(Student.email) == email
+    ).first()
+
+    if existing:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A profile with this email already exists"
+        )
+
+    student = Student(
+        name=profile.name.strip(),
+        email=email,
+        degree=profile.degree.strip(),
+        branch=profile.branch.strip(),
+        year=profile.year,
+        cgpa=profile.cgpa,
+        skills=", ".join(
+            skill.strip() for skill in profile.skills
+            if skill.strip()
+        ),
+        target_role=profile.target_role.strip(),
+        target_company=profile.target_company.strip()
+    )
+
+    try:
+        db.add(student)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A profile with this email already exists"
+        )
+
+    db.refresh(student)
+
+    return {
+        "message": "Student profile saved successfully",
+        "student_id": student.id,
+        "profile": profile_response(student)
+    }
+
+
+@router.get("/{student_id}")
+def get_profile(
+    student_id: int,
+    db: Session = Depends(get_db)
+):
+    student = get_student_or_404(db, student_id)
+    return profile_response(student)
+
+
 @router.put("/{student_id}")
 def update_profile(
     student_id: int,
     profile: StudentProfile,
     db: Session = Depends(get_db)
 ):
-    student = db.query(Student).filter(Student.id == student_id).first()
+    student = get_student_or_404(db, student_id)
+    email = profile.email.strip().lower()
 
-    if not student:
-        return {
-            "message": "Student profile not found"
-        }
+    existing = db.query(Student).filter(
+        func.lower(Student.email) == email,
+        Student.id != student_id
+    ).first()
 
-    student.name = profile.name
-    student.email = profile.email
-    student.degree = profile.degree
-    student.branch = profile.branch
+    if existing:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A profile with this email already exists"
+        )
+
+    student.name = profile.name.strip()
+    student.email = email
+    student.degree = profile.degree.strip()
+    student.branch = profile.branch.strip()
     student.year = profile.year
     student.cgpa = profile.cgpa
-    student.skills = ", ".join(profile.skills)
-    student.target_role = profile.target_role
-    student.target_company = profile.target_company
+    student.skills = ", ".join(
+        skill.strip() for skill in profile.skills
+        if skill.strip()
+    )
+    student.target_role = profile.target_role.strip()
+    student.target_company = profile.target_company.strip()
 
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A profile with this email already exists"
+        )
+
     db.refresh(student)
 
     return {
         "message": "Student profile updated successfully",
         "student_id": student.id,
-        "profile": profile
+        "profile": profile_response(student)
     }
 
 
-# DELETE PROFILE
 @router.delete("/{student_id}")
 def delete_profile(
     student_id: int,
     db: Session = Depends(get_db)
 ):
-    student = db.query(Student).filter(Student.id == student_id).first()
-
-    if not student:
-        return {
-            "message": "Student profile not found"
-        }
+    student = get_student_or_404(db, student_id)
 
     db.delete(student)
     db.commit()
