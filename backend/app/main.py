@@ -24,6 +24,7 @@ from backend.app.models.ats_analysis import ATSAnalysis
 # API ROUTERS
 # ==========================================
 
+from backend.app.auth_routes import router as auth_router
 from backend.app.profile import router as profile_router
 from backend.app.resume import router as resume_router
 from backend.app.skills import router as skills_router
@@ -79,6 +80,7 @@ Base.metadata.create_all(bind=engine)
 # REGISTER API ROUTERS
 # ==========================================
 
+app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(resume_router)
 app.include_router(skills_router)

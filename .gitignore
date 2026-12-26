@@ -55,3 +55,6 @@ update_ats_history.py
 *_before_*.py
 *_old.py
 *_copy.py
+
+# Authentication database backups
+*.auth_backup_*

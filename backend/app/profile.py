@@ -6,6 +6,7 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from backend.app.auth import hash_password, get_current_student
 from backend.app.database.connection import SessionLocal
 from backend.app.models.student import Student
 
@@ -20,6 +21,11 @@ class StudentProfile(BaseModel):
     skills: List[str]
     target_role: str = Field(min_length=1, max_length=100)
     target_company: str = Field(min_length=1, max_length=100)
+
+
+
+class StudentRegistration(StudentProfile):
+    password: str = Field(min_length=12, max_length=128)
 
 
 router = APIRouter(
@@ -72,7 +78,7 @@ def profile_response(student):
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
 def create_profile(
-    profile: StudentProfile,
+    profile: StudentRegistration,
     db: Session = Depends(get_db)
 ):
     email = profile.email.strip().lower()
@@ -90,6 +96,7 @@ def create_profile(
     student = Student(
         name=profile.name.strip(),
         email=email,
+        password_hash=hash_password(profile.password),
         degree=profile.degree.strip(),
         branch=profile.branch.strip(),
         year=profile.year,
@@ -124,8 +131,15 @@ def create_profile(
 @router.get("/{student_id}")
 def get_profile(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
+    if current_student.id != student_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot access another student's profile"
+        )
+
     student = get_student_or_404(db, student_id)
     return profile_response(student)
 
@@ -134,8 +148,15 @@ def get_profile(
 def update_profile(
     student_id: int,
     profile: StudentProfile,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
+    if current_student.id != student_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot access another student's profile"
+        )
+
     student = get_student_or_404(db, student_id)
     email = profile.email.strip().lower()
 
@@ -184,8 +205,15 @@ def update_profile(
 @router.delete("/{student_id}")
 def delete_profile(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
+    if current_student.id != student_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot access another student's profile"
+        )
+
     student = get_student_or_404(db, student_id)
 
     db.delete(student)

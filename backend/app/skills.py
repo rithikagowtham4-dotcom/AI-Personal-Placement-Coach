@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.database.connection import get_db
 from backend.app.models.student import Student
+from backend.app.auth import require_student_owner
 from backend.app.models.resume2 import Resume
 
 from backend.app.services.skill_extractor import extract_skills
@@ -48,7 +49,8 @@ class SkillProgressUpdate(BaseModel):
 @router.get("/gap/{student_id}")
 def get_skill_gap(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(require_student_owner)
 ):
     student = db.query(Student).filter(
         Student.id == student_id
@@ -113,7 +115,8 @@ def get_skill_gap(
 @router.get("/roadmap/{student_id}")
 def get_roadmap(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(require_student_owner)
 ):
     student = db.query(Student).filter(
         Student.id == student_id
@@ -241,7 +244,8 @@ def get_roadmap(
 @router.get("/progress/{student_id}")
 def get_progress(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(require_student_owner)
 ):
     student = db.query(Student).filter(
         Student.id == student_id
@@ -365,7 +369,8 @@ def update_progress(
     student_id: int,
     skill: str,
     progress_data: SkillProgressUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(require_student_owner)
 ):
     # Check student.
     student = db.query(Student).filter(

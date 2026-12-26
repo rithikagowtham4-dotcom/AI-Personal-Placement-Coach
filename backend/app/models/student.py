@@ -11,6 +11,8 @@ class Student(Base):
 
     email = Column(String(150), unique=True, nullable=False)
 
+    password_hash = Column(String(255), nullable=True)
+
     degree = Column(String(100), nullable=False)
 
     branch = Column(String(150), nullable=False)

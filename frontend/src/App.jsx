@@ -1,3 +1,4 @@
+import { authFetch, getToken, clearAuth } from "./auth";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -228,7 +229,7 @@ const styles = {
 };
 
 async function apiGet(path) {
-  const response = await fetch(`${API}${path}`);
+  const response = await authFetch(`${API}${path}`);
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
@@ -318,11 +319,61 @@ function getSkillNames(items) {
 }
 
 export default function App() {
-  const [studentId, setStudentId] = useState(() => {
-    const savedId = localStorage.getItem("placement_student_id");
-    const id = Number(savedId);
-    return Number.isInteger(id) && id > 0 ? id : null;
-  });
+  const [studentId, setStudentId] = useState(null);
+  const [sessionLoading, setSessionLoading] = useState(true);
+  const [sessionError, setSessionError] = useState("");
+  const [sessionRetry, setSessionRetry] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    async function restoreSession() {
+      if (!getToken()) {
+        if (active) setSessionLoading(false);
+        return;
+      }
+
+      try {
+        const response = await authFetch(`${API}/auth/me`);
+
+        if (response.status === 401) {
+          clearAuth();
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not restore session");
+        }
+
+        const student = await response.json();
+
+        if (active) {
+          setStudentId(student.student_id);
+        }
+      } catch (error) {
+        console.error(error);
+
+        if (active) {
+          setSessionError(
+            "Unable to connect to the backend. Your session has not been deleted."
+          );
+        }
+      } finally {
+        if (active) setSessionLoading(false);
+      }
+    }
+
+    restoreSession();
+
+    return () => {
+      active = false;
+    };
+  }, [sessionRetry]);
+
+  function logout() {
+    clearAuth();
+    window.location.reload();
+  }
 
   const [activePage, setActivePage] = useState("Dashboard");
 
@@ -477,7 +528,7 @@ export default function App() {
         target_company: profile.target_company || "",
       };
 
-      const response = await fetch(
+      const response = await authFetch(
         `${API}/profile/${studentId}`,
         {
           method: "PUT",
@@ -535,9 +586,8 @@ export default function App() {
     try {
       const formData = new FormData();
       formData.append("file", selectedResume);
-    formData.append("student_id", String(studentId));
 
-      const response = await fetch(`${API}/resume/upload`, {
+      const response = await authFetch(`${API}/resume/upload`, {
         method: "POST",
         body: formData,
       });
@@ -623,7 +673,7 @@ export default function App() {
     setError("");
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${API}/practice/submit`,
         {
           method: "POST",
@@ -670,7 +720,7 @@ export default function App() {
     setInterviewReport(null);
 
     try {
-      const response = await fetch(`${API}/interviews/start`, {
+      const response = await authFetch(`${API}/interviews/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -743,7 +793,7 @@ export default function App() {
     setError("");
 
     try {
-      const response = await fetch(`${API}/interviews/answer`, {
+      const response = await authFetch(`${API}/interviews/answer`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -854,11 +904,37 @@ export default function App() {
     Profile: "Student Profile",
   }[activePage];
 
+  if (sessionLoading) {
+    return <div style={{ padding: 24 }}>Checking session...</div>;
+  }
+
+  if (sessionError) {
+    return (
+      <div style={{ padding: 32 }}>
+        <h2>Connection unavailable</h2>
+        <p>{sessionError}</p>
+
+        <button
+          onClick={() => {
+            setSessionError("");
+            setSessionLoading(true);
+            setSessionRetry((value) => value + 1);
+          }}
+        >
+          Retry connection
+        </button>
+
+        <button onClick={logout} style={{ marginLeft: 12 }}>
+          Sign out
+        </button>
+      </div>
+    );
+  }
+
   if (!studentId) {
     return (
       <Registration
         onRegistered={(id) => {
-          localStorage.setItem("placement_student_id", String(id));
           setStudentId(id);
         }}
       />
@@ -876,6 +952,10 @@ export default function App() {
           />{" "}
           Placement Coach
         </div>
+
+        <button onClick={logout} style={styles.navButton}>
+          Sign out
+        </button>
 
         {navItems.map(({ label, icon: Icon }) => (
           <button

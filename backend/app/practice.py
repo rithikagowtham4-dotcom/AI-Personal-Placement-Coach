@@ -6,6 +6,7 @@ from sqlalchemy import desc
 from typing import Optional
 
 from backend.app.database.connection import get_db
+from backend.app.auth import get_current_student, require_student_owner
 from backend.app.models.practice_question import PracticeQuestion
 from backend.app.models.practice_attempt import PracticeAttempt
 from backend.app.models.student import Student
@@ -32,7 +33,6 @@ class PracticeQuestionCreate(BaseModel):
 
 
 class PracticeSubmit(BaseModel):
-    student_id: int
     question_id: int
     submitted_answer: str = Field(min_length=1)
 
@@ -97,6 +97,11 @@ def create_question(
     payload: PracticeQuestionCreate,
     db: Session = Depends(get_db)
 ):
+    raise HTTPException(
+        status_code=403,
+        detail="Question creation is disabled."
+    )
+
     skill = payload.skill.strip()
     question_text = payload.question.strip()
 
@@ -147,7 +152,8 @@ def get_all_questions(
     skill: Optional[str] = Query(default=None),
     difficulty: Optional[str] = Query(default=None),
     limit: int = Query(default=100, ge=1, le=500),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student = Depends(get_current_student)
 ):
     query = db.query(PracticeQuestion)
 
@@ -186,7 +192,8 @@ def get_all_questions(
 @router.get("/questions/{skill}")
 def get_questions_by_skill(
     skill: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student = Depends(get_current_student)
 ):
     questions = (
         db.query(PracticeQuestion)
@@ -333,19 +340,10 @@ def update_roadmap_from_practice(
 @router.post("/submit")
 def submit_answer(
     payload: PracticeSubmit,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
-    student = (
-        db.query(Student)
-        .filter(Student.id == payload.student_id)
-        .first()
-    )
-
-    if not student:
-        raise HTTPException(
-            status_code=404,
-            detail="Student not found."
-        )
+    student = current_student
 
     question = (
         db.query(PracticeQuestion)
@@ -449,7 +447,8 @@ def submit_answer(
 @router.get("/history/{student_id}")
 def get_practice_history(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student = Depends(require_student_owner)
 ):
     student = (
         db.query(Student)
@@ -507,7 +506,8 @@ def get_practice_history(
 def get_skill_performance(
     student_id: int,
     skill: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student = Depends(require_student_owner)
 ):
     student = (
         db.query(Student)
@@ -580,7 +580,8 @@ def get_skill_performance(
 def get_next_question(
     student_id: int,
     skill: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student = Depends(require_student_owner)
 ):
     student = (
         db.query(Student)

@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from backend.app.database.connection import get_db
+from backend.app.auth import get_current_student, require_student_owner
 from backend.app.models.student import Student
 from backend.app.models.practice_question import PracticeQuestion
 from backend.app.models.interview_session import InterviewSession
@@ -86,7 +87,6 @@ HR_QUESTIONS = [
 
 
 class InterviewStart(BaseModel):
-    student_id: int
     interview_type: Literal["technical", "hr", "mixed"] = "technical"
     question_count: int = Field(default=5, ge=1, le=15)
 
@@ -96,10 +96,13 @@ class InterviewAnswerSubmit(BaseModel):
     submitted_answer: str = Field(min_length=1, max_length=10000)
 
 
-def get_session_or_404(db: Session, session_id: int):
+def get_session_or_404(db: Session, session_id: int, student_id: int):
     session = (
         db.query(InterviewSession)
-        .filter(InterviewSession.id == session_id)
+        .filter(
+            InterviewSession.id == session_id,
+            InterviewSession.student_id == student_id
+        )
         .first()
     )
 
@@ -138,16 +141,10 @@ def get_average_score(db: Session, session_id: int):
 @router.post("/start")
 def start_interview(
     request: InterviewStart,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
-    student = (
-        db.query(Student)
-        .filter(Student.id == request.student_id)
-        .first()
-    )
-
-    if not student:
-        raise HTTPException(status_code=404, detail="Student not found")
+    student = current_student
 
     selected_questions = []
 
@@ -253,9 +250,10 @@ def start_interview(
 @router.get("/{session_id}/next")
 def get_next_question(
     session_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
-    interview = get_session_or_404(db, session_id)
+    interview = get_session_or_404(db, session_id, current_student.id)
 
     if interview.status == "completed":
         return {
@@ -298,9 +296,10 @@ def get_next_question(
 @router.post("/answer")
 def submit_interview_answer(
     request: InterviewAnswerSubmit,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
-    interview = get_session_or_404(db, request.session_id)
+    interview = get_session_or_404(db, request.session_id, current_student.id)
 
     if interview.status != "in_progress":
         raise HTTPException(
@@ -397,9 +396,10 @@ def submit_interview_answer(
 @router.get("/report/{session_id}")
 def get_interview_report(
     session_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
-    interview = get_session_or_404(db, session_id)
+    interview = get_session_or_404(db, session_id, current_student.id)
 
     answers = (
         db.query(InterviewAnswer)
@@ -446,7 +446,8 @@ def get_interview_report(
 @router.get("/history/{student_id}")
 def get_interview_history(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(require_student_owner)
 ):
     student = (
         db.query(Student)

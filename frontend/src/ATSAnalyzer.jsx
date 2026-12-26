@@ -1,3 +1,4 @@
+import { authFetch } from "./auth";
 import { useEffect, useState } from "react";
 
 const API = "http://127.0.0.1:8000";
@@ -131,7 +132,7 @@ export default function ATSAnalyzer({
       setHistoryError("");
 
       try {
-        const response = await fetch(
+        const response = await authFetch(
           `${API}/ats/history/${studentId}`,
           { signal: controller.signal }
         );
@@ -162,7 +163,7 @@ export default function ATSAnalyzer({
   }, [studentId]);
 
   async function refreshHistory() {
-    const response = await fetch(
+    const response = await authFetch(
       `${API}/ats/history/${studentId}`
     );
 
@@ -186,7 +187,7 @@ export default function ATSAnalyzer({
     setHistoryError("");
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${API}/ats/analyze/${resumeId}`,
         {
           method: "POST",
@@ -223,7 +224,7 @@ export default function ATSAnalyzer({
     setError("");
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${API}/ats/report/${analysisId}`
       );
 
@@ -603,8 +604,8 @@ function ATSComparison({ history }) {
 
     try {
       const [previousResponse, currentResponse] = await Promise.all([
-        fetch(`${API}/ats/report/${previousId}`),
-        fetch(`${API}/ats/report/${currentId}`),
+        authFetch(`${API}/ats/report/${previousId}`),
+        authFetch(`${API}/ats/report/${currentId}`),
       ]);
 
       const [previous, current] = await Promise.all([

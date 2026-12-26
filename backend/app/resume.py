@@ -8,6 +8,7 @@ from backend.app.services.skill_extractor import extract_skills
 from backend.app.database.connection import SessionLocal
 from backend.app.models.resume2 import Resume
 from backend.app.models.student import Student
+from backend.app.auth import get_current_student
 from backend.app.models.skill import ResumeSkill
 
 
@@ -35,8 +36,8 @@ def get_db():
 @router.post("/upload")
 async def upload_resume(
     file: UploadFile = File(...),
-    student_id: int = Form(...),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
 
     # Check file type
@@ -46,15 +47,7 @@ async def upload_resume(
             detail="Only PDF resumes are allowed"
         )
 
-    student = db.query(Student).filter(
-        Student.id == student_id
-    ).first()
-
-    if not student:
-        raise HTTPException(
-            status_code=404,
-            detail="Student not found"
-        )
+    student_id = current_student.id
 
     # Create file path
     file_path = os.path.join(
@@ -115,7 +108,8 @@ async def upload_resume(
 @router.get("/{resume_id}")
 def get_resume(
     resume_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student: Student = Depends(get_current_student)
 ):
 
     # Find resume
@@ -127,6 +121,12 @@ def get_resume(
         raise HTTPException(
             status_code=404,
             detail="Resume not found"
+        )
+
+    if resume.student_id != current_student.id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot access another student's resume"
         )
 
     # Find skills belonging to this resume

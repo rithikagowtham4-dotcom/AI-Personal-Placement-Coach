@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from backend.app.database.connection import get_db
+from backend.app.auth import require_student_owner
 from backend.app.models.student import Student
 from backend.app.models.practice_question import PracticeQuestion
 from backend.app.models.practice_attempt import PracticeAttempt
@@ -18,7 +19,8 @@ router = APIRouter(
 @router.get("/{student_id}")
 def get_student_performance(
     student_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_student = Depends(require_student_owner)
 ):
     """
     Return practice performance for skills required by the

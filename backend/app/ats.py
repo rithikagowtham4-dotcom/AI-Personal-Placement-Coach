@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from backend.app.database.connection import SessionLocal
+from backend.app.auth import get_current_student, require_student_owner
 from backend.app.models.resume2 import Resume
 from backend.app.models.ats_analysis import ATSAnalysis
 from backend.app.services.ats_analyzer import analyze_resume
@@ -58,10 +59,14 @@ def analyze_resume_endpoint(
     resume_id: int,
     request: ATSAnalyzeRequest,
     db: Session = Depends(get_db),
+    current_student = Depends(get_current_student),
 ):
     resume = (
         db.query(Resume)
-        .filter(Resume.id == resume_id)
+        .filter(
+            Resume.id == resume_id,
+            Resume.student_id == current_student.id
+        )
         .first()
     )
 
@@ -131,6 +136,7 @@ def analyze_resume_endpoint(
 def get_ats_history(
     student_id: int,
     db: Session = Depends(get_db),
+    current_student = Depends(require_student_owner),
 ):
     reports = (
         db.query(ATSAnalysis)
@@ -159,10 +165,14 @@ def get_ats_history(
 def get_ats_report(
     analysis_id: int,
     db: Session = Depends(get_db),
+    current_student = Depends(get_current_student),
 ):
     report = (
         db.query(ATSAnalysis)
-        .filter(ATSAnalysis.id == analysis_id)
+        .filter(
+            ATSAnalysis.id == analysis_id,
+            ATSAnalysis.student_id == current_student.id
+        )
         .first()
     )
 
