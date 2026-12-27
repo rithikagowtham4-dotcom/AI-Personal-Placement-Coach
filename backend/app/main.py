@@ -1,7 +1,7 @@
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
-from backend.app.rate_limit import limiter
+from backend.app.rate_limit import limiter, GlobalRateLimitMiddleware
 import os
 
 from fastapi import FastAPI
@@ -78,6 +78,7 @@ app.add_exception_handler(
     _rate_limit_exceeded_handler
 )
 app.add_middleware(SlowAPIMiddleware)
+app.add_middleware(GlobalRateLimitMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
