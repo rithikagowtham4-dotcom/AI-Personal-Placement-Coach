@@ -1,7 +1,7 @@
 import { authFetch } from "./auth";
 import { useEffect, useState } from "react";
 
-const API = "http://127.0.0.1:8000";
+import { API } from "./config";
 
 const card = {
   background: "#ffffff",

@@ -1,36 +1,21 @@
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
 from sqlalchemy.orm import Session
-import os
-from uuid import uuid4
 
 from backend.app.services.resume_parser import extract_text_from_pdf
 from backend.app.services.skill_extractor import extract_skills
-from backend.app.database.connection import SessionLocal
+from backend.app.database.connection import get_db
 from backend.app.models.resume2 import Resume
 from backend.app.models.student import Student
 from backend.app.auth import get_current_student
 from backend.app.models.skill import ResumeSkill
 
 
-router = APIRouter(
-    prefix="/resume",
-    tags=["Resume"]
-)
+router = APIRouter(prefix="/resume", tags=["Resume"])
 
-
-UPLOAD_DIR = "backend/app/uploads"
-
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-
-
-# Database connection
-def get_db():
-    db = SessionLocal()
-
-    try:
-        yield db
-    finally:
-        db.close()
+MAX_FILE_SIZE = 5 * 1024 * 1024
 
 
 @router.post("/upload")
@@ -39,80 +24,95 @@ async def upload_resume(
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)
 ):
-
-    # Check file type
-    if file.content_type != "application/pdf":
-        raise HTTPException(
-            status_code=400,
-            detail="Only PDF resumes are allowed"
-        )
-
-    student_id = current_student.id
-
-    # Create file path
-    file_path = os.path.join(
-        UPLOAD_DIR,
-        f"{student_id}_{uuid4().hex}.pdf"
-    )
-
-    # Save uploaded PDF
-    with open(file_path, "wb") as buffer:
-        content = await file.read()
-        buffer.write(content)
-
-    # Extract text from PDF
     try:
-        extracted_text = extract_text_from_pdf(file_path)
+        if file.content_type != "application/pdf":
+            raise HTTPException(
+                status_code=400,
+                detail="Only PDF resumes are allowed"
+            )
 
-    except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Resume processing failed: {str(e)}"
+        if not file.filename or len(file.filename) > 255:
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid filename"
+            )
+
+        with TemporaryDirectory() as temp_dir:
+            file_path = Path(temp_dir) / "resume.pdf"
+            total_size = 0
+
+            with file_path.open("wb") as buffer:
+                while chunk := await file.read(1024 * 1024):
+                    total_size += len(chunk)
+
+                    if total_size > MAX_FILE_SIZE:
+                        raise HTTPException(
+                            status_code=413,
+                            detail="Resume must be 5 MB or smaller"
+                        )
+
+                    buffer.write(chunk)
+
+            if total_size == 0:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Uploaded file is empty"
+                )
+
+            try:
+                extracted_text = extract_text_from_pdf(str(file_path))
+            except ValueError as exc:
+                raise HTTPException(
+                    status_code=400,
+                    detail=str(exc)
+                ) from exc
+
+        skills = extract_skills(extracted_text)
+
+        resume = Resume(
+            student_id=current_student.id,
+            filename=file.filename,
+            file_path=None,
+            extracted_text=extracted_text
         )
 
-    # Extract skills
-    skills = extract_skills(extracted_text)
+        db.add(resume)
+        db.flush()
 
-    # Save resume in database
-    resume = Resume(
-        student_id=student_id,
-        filename=file.filename,
-        file_path=file_path,
-        extracted_text=extracted_text
-    )
+        for skill in skills:
+            db.add(
+                ResumeSkill(
+                    resume_id=resume.id,
+                    skill_name=skill
+                )
+            )
 
-    db.add(resume)
-    db.commit()
-    db.refresh(resume)
+        db.commit()
+        db.refresh(resume)
 
-    # Save extracted skills
-    for skill in skills:
+        return {
+            "message": "Resume processed successfully",
+            "resume_id": resume.id,
+            "student_id": current_student.id,
+            "filename": resume.filename,
+            "text_length": len(extracted_text),
+            "skills": skills
+        }
 
-        resume_skill = ResumeSkill(
-            resume_id=resume.id,
-            skill_name=skill
-        )
+    except Exception:
+        db.rollback()
+        raise
 
-        db.add(resume_skill)
+    finally:
+        await file.close()
 
-    db.commit()
 
-    return {
-        "message": "Resume uploaded and saved successfully",
-        "resume_id": resume.id,
-        "student_id": student_id,
-        "filename": file.filename,
-        "text_length": len(extracted_text),
-        "skills": skills
-    }
 @router.get("/{resume_id}")
 def get_resume(
     resume_id: int,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)
 ):
-
-    # Find resume
     resume = db.query(Resume).filter(
         Resume.id == resume_id
     ).first()
@@ -129,20 +129,14 @@ def get_resume(
             detail="You cannot access another student's resume"
         )
 
-    # Find skills belonging to this resume
     resume_skills = db.query(ResumeSkill).filter(
         ResumeSkill.resume_id == resume.id
     ).all()
-
-    skills = [
-        skill.skill_name
-        for skill in resume_skills
-    ]
 
     return {
         "resume_id": resume.id,
         "student_id": resume.student_id,
         "filename": resume.filename,
         "text_length": len(resume.extracted_text),
-        "skills": skills
+        "skills": [skill.skill_name for skill in resume_skills]
     }

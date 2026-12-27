@@ -12,6 +12,6 @@ class Resume(Base):
 
     filename = Column(String(255), nullable=False)
 
-    file_path = Column(String(500), nullable=False)
+    file_path = Column(String(500), nullable=True)
 
     extracted_text = Column(Text, nullable=False)

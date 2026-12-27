@@ -72,3 +72,5 @@ update_ats_history.py
 # Database and question-bank backups
 *.db.backup
 question_bank.json.backup
+
+*.resume_backup_*
