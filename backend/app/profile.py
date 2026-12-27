@@ -1,3 +1,4 @@
+from fastapi import Response
 from fastapi import Request
 from backend.app.rate_limit import limiter
 from typing import List
@@ -82,6 +83,7 @@ def profile_response(student):
 @limiter.limit("5/hour")
 def create_profile(
     request: Request,
+    response: Response,
     profile: StudentRegistration,
     db: Session = Depends(get_db)
 ):

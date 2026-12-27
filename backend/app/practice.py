@@ -1,3 +1,4 @@
+from fastapi import Response
 from fastapi import Request
 from backend.app.rate_limit import limiter
 
@@ -343,6 +344,7 @@ def update_roadmap_from_practice(
 @limiter.limit("10/hour")
 def submit_answer(
     request: Request,
+    response: Response,
     payload: PracticeSubmit,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)

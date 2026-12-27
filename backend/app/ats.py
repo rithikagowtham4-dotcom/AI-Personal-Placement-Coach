@@ -1,3 +1,4 @@
+from fastapi import Response
 from fastapi import Request
 from backend.app.rate_limit import limiter
 
@@ -60,6 +61,7 @@ def serialize_report(report: ATSAnalysis) -> dict:
 @limiter.limit("5/hour")
 def analyze_resume_endpoint(
     request: Request,
+    response: Response,
     resume_id: int,
     payload: ATSAnalyzeRequest,
     db: Session = Depends(get_db),

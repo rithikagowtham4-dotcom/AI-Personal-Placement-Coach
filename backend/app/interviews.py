@@ -1,3 +1,4 @@
+from fastapi import Response
 from fastapi import Request
 from backend.app.rate_limit import limiter
 
@@ -144,6 +145,7 @@ def get_average_score(db: Session, session_id: int):
 @limiter.limit("5/hour")
 def start_interview(
     request: Request,
+    response: Response,
     payload: InterviewStart,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)
@@ -301,6 +303,7 @@ def get_next_question(
 @limiter.limit("10/hour")
 def submit_interview_answer(
     request: Request,
+    response: Response,
     payload: InterviewAnswerSubmit,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)

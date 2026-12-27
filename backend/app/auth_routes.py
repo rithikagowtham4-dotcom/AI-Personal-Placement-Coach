@@ -1,3 +1,4 @@
+from fastapi import Response
 from fastapi import Request
 from backend.app.rate_limit import limiter
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -30,6 +31,7 @@ class LoginRequest(BaseModel):
 @limiter.limit("10/15minutes")
 def login(
     request: Request,
+    response: Response,
     credentials: LoginRequest,
     db: Session = Depends(get_db)
 ):
