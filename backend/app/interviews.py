@@ -1,3 +1,5 @@
+from fastapi import Request
+from backend.app.rate_limit import limiter
 
 import json
 import random
@@ -139,8 +141,10 @@ def get_average_score(db: Session, session_id: int):
 
 
 @router.post("/start")
+@limiter.limit("5/hour")
 def start_interview(
-    request: InterviewStart,
+    request: Request,
+    payload: InterviewStart,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)
 ):
@@ -148,7 +152,7 @@ def start_interview(
 
     selected_questions = []
 
-    if request.interview_type in ["technical", "mixed"]:
+    if payload.interview_type in ["technical", "mixed"]:
 
         required_skills = get_required_skills(student.target_role)
 
@@ -173,10 +177,10 @@ def start_interview(
                 detail="No technical interview questions available for this role"
             )
 
-        if request.interview_type == "technical":
-            technical_count = request.question_count
+        if payload.interview_type == "technical":
+            technical_count = payload.question_count
         else:
-            technical_count = ceil(request.question_count * 0.7)
+            technical_count = ceil(payload.question_count * 0.7)
 
         technical_count = min(
             technical_count,
@@ -198,9 +202,9 @@ def start_interview(
                 "difficulty": question.difficulty
             })
 
-    if request.interview_type in ["hr", "mixed"]:
+    if payload.interview_type in ["hr", "mixed"]:
 
-        remaining_count = request.question_count - len(selected_questions)
+        remaining_count = payload.question_count - len(selected_questions)
 
         if remaining_count > len(HR_QUESTIONS):
             raise HTTPException(
@@ -217,7 +221,7 @@ def start_interview(
 
     random.shuffle(selected_questions)
 
-    if len(selected_questions) != request.question_count:
+    if len(selected_questions) != payload.question_count:
         raise HTTPException(
             status_code=400,
             detail="Unable to generate the requested number of questions"
@@ -226,7 +230,7 @@ def start_interview(
     interview = InterviewSession(
         student_id=student.id,
         target_role=student.target_role,
-        interview_type=request.interview_type,
+        interview_type=payload.interview_type,
         status="in_progress",
         questions_json=json.dumps(selected_questions),
         current_question_index=0
@@ -294,12 +298,14 @@ def get_next_question(
 
 
 @router.post("/answer")
+@limiter.limit("10/hour")
 def submit_interview_answer(
-    request: InterviewAnswerSubmit,
+    request: Request,
+    payload: InterviewAnswerSubmit,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)
 ):
-    interview = get_session_or_404(db, request.session_id, current_student.id)
+    interview = get_session_or_404(db, payload.session_id, current_student.id)
 
     if interview.status != "in_progress":
         raise HTTPException(
@@ -307,7 +313,7 @@ def submit_interview_answer(
             detail="This interview is not accepting answers"
         )
 
-    submitted_answer = request.submitted_answer.strip()
+    submitted_answer = payload.submitted_answer.strip()
 
     if not submitted_answer:
         raise HTTPException(

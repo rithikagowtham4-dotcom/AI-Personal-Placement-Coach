@@ -1,3 +1,5 @@
+from fastapi import Request
+from backend.app.rate_limit import limiter
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -338,7 +340,9 @@ def update_roadmap_from_practice(
 # ---------------------------------------------------------
 
 @router.post("/submit")
+@limiter.limit("10/hour")
 def submit_answer(
+    request: Request,
     payload: PracticeSubmit,
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)

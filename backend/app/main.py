@@ -1,3 +1,7 @@
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
+from backend.app.rate_limit import limiter
 import os
 
 from fastapi import FastAPI
@@ -67,6 +71,13 @@ frontend_url = os.getenv("FRONTEND_URL", "").strip()
 
 if frontend_url:
     allowed_origins.append(frontend_url)
+
+app.state.limiter = limiter
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
+app.add_middleware(SlowAPIMiddleware)
 
 app.add_middleware(
     CORSMiddleware,

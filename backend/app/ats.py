@@ -1,3 +1,5 @@
+from fastapi import Request
+from backend.app.rate_limit import limiter
 
 import json
 from typing import Optional
@@ -55,9 +57,11 @@ def serialize_report(report: ATSAnalysis) -> dict:
 
 
 @router.post("/analyze/{resume_id}")
+@limiter.limit("5/hour")
 def analyze_resume_endpoint(
+    request: Request,
     resume_id: int,
-    request: ATSAnalyzeRequest,
+    payload: ATSAnalyzeRequest,
     db: Session = Depends(get_db),
     current_student = Depends(get_current_student),
 ):
@@ -85,8 +89,8 @@ def analyze_resume_endpoint(
     try:
         result = analyze_resume(
             resume_text=resume.extracted_text,
-            target_role=request.target_role,
-            job_description=request.job_description or "",
+            target_role=payload.target_role,
+            job_description=payload.job_description or "",
         )
 
     except ValueError as exc:
@@ -99,7 +103,7 @@ def analyze_resume_endpoint(
         student_id=resume.student_id,
         resume_id=resume.id,
         target_role=result["target_role"],
-        job_description=request.job_description,
+        job_description=payload.job_description,
         overall_score=result["overall_score"],
         category_scores=json.dumps(result["category_scores"]),
         matched_keywords=json.dumps(result["matched_keywords"]),

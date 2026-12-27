@@ -42,3 +42,5 @@ pwdlib[argon2]==0.4.2
 PyJWT==2.15.1
 
 psycopg[binary]==3.3.11
+
+slowapi==0.1.10

@@ -1,3 +1,5 @@
+from fastapi import Request
+from backend.app.rate_limit import limiter
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -77,7 +79,9 @@ def profile_response(student):
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
+@limiter.limit("5/hour")
 def create_profile(
+    request: Request,
     profile: StudentRegistration,
     db: Session = Depends(get_db)
 ):

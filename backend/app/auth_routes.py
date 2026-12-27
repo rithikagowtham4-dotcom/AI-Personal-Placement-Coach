@@ -1,4 +1,6 @@
-﻿from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import Request
+from backend.app.rate_limit import limiter
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -25,7 +27,9 @@ class LoginRequest(BaseModel):
 
 
 @router.post("/login")
+@limiter.limit("10/15minutes")
 def login(
+    request: Request,
     credentials: LoginRequest,
     db: Session = Depends(get_db)
 ):

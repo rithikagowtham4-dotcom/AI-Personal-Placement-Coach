@@ -1,3 +1,5 @@
+from fastapi import Request
+from backend.app.rate_limit import limiter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -19,7 +21,9 @@ MAX_FILE_SIZE = 5 * 1024 * 1024
 
 
 @router.post("/upload")
+@limiter.limit("5/hour")
 async def upload_resume(
+    request: Request,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_student: Student = Depends(get_current_student)
