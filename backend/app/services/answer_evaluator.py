@@ -6,7 +6,8 @@ from typing import List
 from dotenv import load_dotenv
 from fastapi import HTTPException
 from google import genai
-from google.genai import types
+from google.genai import types, errors
+import time
 from pydantic import BaseModel, Field
 
 
@@ -118,7 +119,12 @@ IMPORTANT:
 
     errors = []
 
-    for model_name in MODEL_CANDIDATES:
+    attempts = (
+        [MODEL_CANDIDATES[0]] * 2
+        + MODEL_CANDIDATES[1:]
+    )
+
+    for index, model_name in enumerate(attempts):
         try:
             print(f"Trying Gemini model: {model_name}")
 
@@ -157,13 +163,23 @@ IMPORTANT:
                 "model": model_name
             }
 
-        except Exception as exc:
-            error_message = (
-                f"{model_name}: {type(exc).__name__}: {exc}"
+        except errors.APIError as exc:
+            print(
+                f"Gemini API failure: model={model_name}, "
+                f"status={exc.code}"
             )
-            errors.append(error_message)
 
-            print(f"Gemini model failed: {error_message}")
+            if exc.code not in (429, 500, 503, 504):
+                break
+
+            if index == 0 and len(attempts) > 1:
+                time.sleep(2)
+
+        except ValueError as exc:
+            print(
+                f"Gemini response validation failed: "
+                f"{model_name}: {exc}"
+            )
 
     print("All Gemini models failed.")
 
