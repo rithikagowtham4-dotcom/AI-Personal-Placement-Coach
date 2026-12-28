@@ -1,4 +1,4 @@
-﻿
+
 import os
 from pathlib import Path
 from typing import List
@@ -16,14 +16,7 @@ ENV_FILE = PROJECT_ROOT / ".env"
 load_dotenv(dotenv_path=ENV_FILE)
 
 # Primary model followed by two verified alternatives.
-MODEL_CANDIDATES = [
-    "gemini-3.8-flash",
-    "gemini-flash-lite-latest",
-    "gemini-3.5-flash",
-]
-
-# Maximum time for an individual Gemini HTTP request (milliseconds).
-REQUEST_TIMEOUT_MS = 15000
+from backend.app.services.gemini_config import MODEL_CANDIDATES, REQUEST_TIMEOUT_MS
 
 
 class AnswerEvaluation(BaseModel):

@@ -23,13 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 ENV_FILE = PROJECT_ROOT / ".env"
 load_dotenv(dotenv_path=ENV_FILE)
 
-MODEL_CANDIDATES = [
-    "gemini-3.8-flash",
-    "gemini-flash-lite-latest",
-    "gemini-3.5-flash",
-]
-
-REQUEST_TIMEOUT_MS = 15000
+from backend.app.services.gemini_config import MODEL_CANDIDATES, REQUEST_TIMEOUT_MS
 
 
 class ATSFeedback(BaseModel):
