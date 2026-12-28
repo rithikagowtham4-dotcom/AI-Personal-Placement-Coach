@@ -1,35 +1,70 @@
 # AI Personal Placement Coach
 
-An AI-powered placement preparation platform designed to help students prepare for technical placements through personalized assessments and recommendations.
+A full-stack AI-powered platform that helps students analyze resumes, identify skill gaps, prepare for interviews, and track placement readiness.
+
+**Live Application:** https://ai-personal-placement-coach.vercel.app
 
 ## Features
 
-- Resume upload and skill extraction
+- Student registration and JWT authentication
+- PDF resume upload and skill extraction
 - Role-based skill gap analysis
-- Personalized learning roadmap
-- Skill progress tracking
-- Practice questions
-- AI-powered mock interviews
+- Personalized learning roadmaps
+- Persistent skill progress tracking
+- AI practice questions and feedback
+- Technical and HR mock interviews
 - Placement readiness scoring
-- Estimated ATS scoring
-- Job description keyword matching
+- Estimated ATS scoring and job-description matching
 - ATS report history and comparison
 
 ## Technology Stack
 
-- Frontend: React, Vite
-- Backend: Python, FastAPI
-- Database: SQLite
-- AI: Google Gemini API
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL (Neon) |
+| AI | Google Gemini API |
+| Authentication | JWT, Argon2 |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 
-## API Documentation
+## Architecture
 
-http://127.0.0.1:8000/docs
+    React + Vite
+         |
+    FastAPI REST API
+         |
+         +-- PostgreSQL
+         +-- Gemini API
 
-## Current Limitations
+## Local Development
 
-- Uses a demo student profile.
-- Authentication is not implemented.
-- ATS scores are estimates, not guaranteed hiring outcomes.
-- AI feedback depends on Gemini API availability.
-- Local SQLite database is intended for development and demonstration.
+### Backend
+
+    python -m venv venv
+    .\venv\Scripts\Activate.ps1
+    pip install -r backend/requirements.txt
+    python -m uvicorn backend.app.main:app --reload
+
+Configure environment variables using `.env.example`.
+
+### Frontend
+
+    cd frontend
+    npm install
+    npm run dev
+
+Configure frontend variables using `frontend/.env.example`.
+
+## Limitations
+
+- ATS and readiness scores are estimates, not hiring predictions.
+- AI feedback depends on external API availability and usage limits.
+- SQLite is supported for local development.
+- Cloud OCR is disabled; use text-based PDF resumes.
+- This is a student beta, not a production-hardened recruitment platform.
+
+## Responsible Use
+
+Use fictional or anonymized resumes when testing. Do not upload confidential or sensitive personal information.
