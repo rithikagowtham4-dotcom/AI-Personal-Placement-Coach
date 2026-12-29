@@ -10,7 +10,7 @@ A full-stack AI-powered platform that helps students analyze resumes, identify s
 - PDF resume upload and skill extraction
 - Role-based skill gap analysis
 - Personalized learning roadmaps
-- Persistent skill progress tracking
+- Automatic skill progress tracking based on AI-evaluated practice assessments, using the latest attempt for each distinct question
 - AI practice questions and feedback
 - Technical and HR mock interviews
 - Placement readiness scoring
