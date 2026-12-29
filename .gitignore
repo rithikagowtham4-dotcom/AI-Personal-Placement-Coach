@@ -74,3 +74,14 @@ update_ats_history.py
 question_bank.json.backup
 
 *.resume_backup_*
+
+# Local temporary development files
+*.before_auto
+*.before_assessment
+*.before_progress_fix
+/fix_roadmap.py
+/install_assessment_tracking.py
+/integrate_tracking.py
+
+*.feedback_backup
+*.before_*

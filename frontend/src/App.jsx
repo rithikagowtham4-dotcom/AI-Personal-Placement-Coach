@@ -1,3 +1,4 @@
+import Feedback from "./Feedback";
 import { authFetch, getToken, clearAuth } from "./auth";
 
 import { useCallback, useEffect, useState } from "react";
@@ -1040,6 +1041,7 @@ export default function App() {
             {/* DASHBOARD */}
             {activePage === "Dashboard" && (
               <>
+
                 {/* TARGET ROLE SELECTOR */}
                 <section
                   style={{
@@ -2218,6 +2220,10 @@ export default function App() {
               </section>
             )}
           </>
+        )}
+
+        {activePage === "Dashboard" && (
+          <Feedback api={API} />
         )}
 
         <footer

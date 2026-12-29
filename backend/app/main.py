@@ -1,4 +1,4 @@
-from slowapi import _rate_limit_exceeded_handler
+﻿from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 from backend.app.rate_limit import limiter, GlobalRateLimitMiddleware
@@ -8,12 +8,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.database.connection import Base, engine
+from backend.app.feedback_migration import migrate_feedback_columns
 
 # ==========================================
 # DATABASE MODELS
 # ==========================================
 
 from backend.app.models.student import Student
+from backend.app.models.user_feedback import UserFeedback
 from backend.app.models.resume2 import Resume
 from backend.app.models.roadmap_progress import RoadmapProgress
 from backend.app.models.practice_question import PracticeQuestion
@@ -30,6 +32,7 @@ from backend.app.models.ats_analysis import ATSAnalysis
 # ==========================================
 
 from backend.app.auth_routes import router as auth_router
+from backend.app.feedback import router as feedback_router
 from backend.app.profile import router as profile_router
 from backend.app.resume import router as resume_router
 from backend.app.skills import router as skills_router
@@ -94,6 +97,7 @@ app.add_middleware(
 # ==========================================
 
 Base.metadata.create_all(bind=engine)
+migrate_feedback_columns(engine)
 
 
 # ==========================================
@@ -101,6 +105,7 @@ Base.metadata.create_all(bind=engine)
 # ==========================================
 
 app.include_router(auth_router)
+app.include_router(feedback_router)
 app.include_router(profile_router)
 app.include_router(resume_router)
 app.include_router(skills_router)
