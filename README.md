@@ -68,3 +68,20 @@ Configure frontend variables using `frontend/.env.example`.
 ## Responsible Use
 
 Use fictional or anonymized resumes when testing. Do not upload confidential or sensitive personal information.
+
+## Application screenshots
+
+### Dashboard
+![Dashboard](screenshots/01-dashboard.png)
+
+### Resume skill analysis
+![Skill analysis](screenshots/02-skill-analysis.png)
+
+### Learning roadmap
+![Roadmap](screenshots/03-roadmap.png)
+
+### ATS report
+![ATS report](screenshots/04-ats-report.png)
+
+### AI practice evaluation
+![Practice evaluation](screenshots/05-practice-evaluation.png)

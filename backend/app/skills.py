@@ -1,10 +1,14 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from backend.app.database.connection import get_db
 from backend.app.models.student import Student
+from backend.app.models.practice_attempt import PracticeAttempt
+from backend.app.models.practice_question import PracticeQuestion
+
 from backend.app.auth import require_student_owner
 from backend.app.models.resume2 import Resume
 
@@ -18,6 +22,86 @@ from backend.app.services.roadmap_progress import (
     initialize_student_progress,
     update_skill_progress
 )
+
+
+
+def _assessment_progress(db, student_id, target_role, skills):
+    """
+    Calculate roadmap progress from distinct assessed questions.
+    Repeated attempts use the latest answer only.
+    """
+    rows = (
+        db.query(
+            PracticeAttempt.question_id,
+            PracticeAttempt.score,
+            PracticeQuestion.skill,
+            PracticeQuestion.question
+        )
+        .join(
+            PracticeQuestion,
+            PracticeQuestion.id == PracticeAttempt.question_id
+        )
+        .filter(
+            PracticeAttempt.student_id == student_id,
+            func.lower(func.trim(PracticeAttempt.target_role))
+            == target_role.strip().lower()
+        )
+        .order_by(PracticeAttempt.id.desc())
+        .all()
+    )
+
+    grouped = {}
+    seen = set()
+
+    for question_id, score, skill, question in rows:
+        if not skill or not question:
+            continue
+
+        skill_key = skill.strip().casefold()
+        question_key = question.strip().casefold()
+        unique_key = (skill_key, question_key)
+
+        if unique_key in seen:
+            continue
+
+        seen.add(unique_key)
+
+        safe_score = max(0.0, min(100.0, float(score or 0)))
+        grouped.setdefault(skill_key, []).append(safe_score)
+
+    results = {}
+
+    for skill in skills:
+        key = skill.strip().casefold()
+        scores = grouped.get(key, [])
+        count = len(scores)
+
+        average = round(sum(scores) / count, 2) if count else 0.0
+
+        # Five distinct questions represent full assessment coverage.
+        # Accuracy reduces the earned percentage.
+        percentage = round(
+            min(count, 5) * 20 * average / 100,
+            2
+        )
+
+        if count == 0:
+            status = "not_started"
+        elif percentage == 100:
+            status = "completed"
+        else:
+            status = "in_progress"
+
+        results[key] = {
+            "skill": skill,
+            "status": status,
+            "completion_percentage": percentage,
+            "distinct_questions": count,
+            "average_assessment_score": round(average, 2),
+            "tracking_source": "assessment"
+        }
+
+    return results
 
 
 router = APIRouter(
@@ -174,10 +258,12 @@ def get_roadmap(
         student.target_role
     )
 
-    progress_lookup = {
-        item["skill"].lower(): item
-        for item in progress
-    }
+    progress_lookup = _assessment_progress(
+        db,
+        student_id,
+        student.target_role,
+        [item["skill"] for item in roadmap]
+    )
 
     combined_roadmap = []
 
@@ -185,7 +271,7 @@ def get_roadmap(
         skill = item["skill"]
 
         current_progress = progress_lookup.get(
-            skill.lower(),
+            skill.strip().casefold(),
             {
                 "status": "not_started",
                 "completion_percentage": 0
@@ -195,6 +281,9 @@ def get_roadmap(
         combined_item = {
             **item,
             "status": current_progress["status"],
+            "distinct_questions": current_progress.get("distinct_questions", 0),
+            "average_assessment_score": current_progress.get("average_assessment_score", 0),
+            "tracking_source": "assessment",
             "completion_percentage": current_progress[
                 "completion_percentage"
             ]
@@ -299,10 +388,12 @@ def get_progress(
         student.target_role
     )
 
-    progress_lookup = {
-        item["skill"].lower(): item
-        for item in saved_progress
-    }
+    progress_lookup = _assessment_progress(
+        db,
+        student_id,
+        student.target_role,
+        [item["skill"] for item in roadmap]
+    )
 
     current_progress = []
 
@@ -310,11 +401,14 @@ def get_progress(
         skill_name = roadmap_item["skill"]
 
         saved_item = progress_lookup.get(
-            skill_name.lower()
+            skill_name.strip().casefold()
         )
 
         current_progress.append({
             "skill": skill_name,
+            "distinct_questions": saved_item.get("distinct_questions", 0) if saved_item else 0,
+            "average_assessment_score": saved_item.get("average_assessment_score", 0) if saved_item else 0,
+            "tracking_source": "assessment",
             "status": (
                 saved_item["status"]
                 if saved_item
@@ -372,149 +466,10 @@ def update_progress(
     db: Session = Depends(get_db),
     current_student: Student = Depends(require_student_owner)
 ):
-    # Check student.
-    student = db.query(Student).filter(
-        Student.id == student_id
-    ).first()
-
-    if not student:
-        raise HTTPException(
-            status_code=404,
-            detail="Student not found"
-        )
-
-    # Get latest resume.
-    resume = db.query(Resume).filter(
-        Resume.student_id == student_id
-    ).order_by(
-        Resume.id.desc()
-    ).first()
-
-    if not resume:
-        raise HTTPException(
-            status_code=404,
-            detail="Resume not found"
-        )
-
-    # Calculate current skill gap.
-    resume_skills = extract_skills(
-        resume.extracted_text
-    )
-
-    skill_gap = calculate_skill_gap(
-        resume_skills,
-        student.target_role
-    )
-
-    # Generate current roadmap.
-    roadmap_data = generate_roadmap(
-        skill_gap["prioritized_missing_skills"]
-    )
-
-    roadmap = roadmap_data["roadmap"]
-
-    # Find requested skill in roadmap.
-    roadmap_item = next(
-        (
-            item
-            for item in roadmap
-            if item["skill"].lower() == skill.lower()
-        ),
-        None
-    )
-
-    if not roadmap_item:
-        raise HTTPException(
-            status_code=404,
-            detail="Skill not found in the student's roadmap"
-        )
-
-    # Check prerequisites using current role progress.
-    
-    # Check prerequisites using resume skills and roadmap progress.
-    prerequisites = roadmap_item.get("prerequisites", [])
-
-    if prerequisites:
-        progress = get_student_progress(
-            db,
-            student_id,
-            student.target_role
-        )
-
-        # Skills already demonstrated in the resume
-        # count as satisfied prerequisites.
-        resume_skill_set = {
-            item.strip().casefold()
-            for item in resume_skills
-            if isinstance(item, str)
-        }
-
-        progress_lookup = {
-            item["skill"].strip().casefold(): item
-            for item in progress
-        }
-
-        incomplete_prerequisites = []
-
-        for prerequisite in prerequisites:
-            normalized = prerequisite.strip().casefold()
-
-            # No need to relearn a skill already in the resume.
-            if normalized in resume_skill_set:
-                continue
-
-            prerequisite_progress = progress_lookup.get(
-                normalized
-            )
-
-            if (
-                not prerequisite_progress
-                or float(
-                    prerequisite_progress["completion_percentage"]
-                ) < 100
-            ):
-                incomplete_prerequisites.append(prerequisite)
-
-        if incomplete_prerequisites:
-            raise HTTPException(
-                status_code=400,
-                detail={
-                    "message": (
-                        f"Cannot update {roadmap_item['skill']} "
-                        "because its prerequisites are not completed."
-                    ),
-                    "skill": roadmap_item["skill"],
-                    "required_prerequisites": prerequisites,
-                    "incomplete_prerequisites": (
-                        incomplete_prerequisites
-                    )
-                }
-            )
-
-    # Update progress for the current role only.
-    record = update_skill_progress(
-        db=db,
-        student_id=student_id,
-        target_role=student.target_role,
-        skill=roadmap_item["skill"],
-        status=progress_data.status,
-        completion_percentage=(
-            progress_data.completion_percentage
+    raise HTTPException(
+        status_code=410,
+        detail=(
+            "Manual progress updates are disabled. "
+            "Complete practice assessments to earn progress."
         )
     )
-
-    if not record:
-        raise HTTPException(
-            status_code=404,
-            detail="Skill progress record not found"
-        )
-
-    return {
-        "student_id": student_id,
-        "target_role": student.target_role,
-        "skill": record.skill,
-        "status": record.status,
-        "completion_percentage": (
-            record.completion_percentage
-        )
-    }

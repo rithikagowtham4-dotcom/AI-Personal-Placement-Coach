@@ -9,7 +9,8 @@ from backend.app.models.resume2 import Resume
 from backend.app.models.practice_attempt import PracticeAttempt
 from backend.app.services.skill_extractor import extract_skills
 from backend.app.services.skill_gap import calculate_skill_gap
-from backend.app.services.roadmap_progress import get_student_progress
+from backend.app.skills import _assessment_progress
+from backend.app.services.roadmap_generator import generate_roadmap
 
 
 router = APIRouter(
@@ -84,11 +85,22 @@ def get_placement_readiness(
         )
 
     # 4. Calculate role-specific roadmap progress
-    progress = get_student_progress(
-        db,
-        student_id,
-        student.target_role
-    )
+    progress = []
+
+    if skill_gap is not None:
+        roadmap_data = generate_roadmap(
+            skill_gap["prioritized_missing_skills"]
+        )
+        roadmap = roadmap_data["roadmap"]
+
+        assessment = _assessment_progress(
+            db,
+            student_id,
+            student.target_role,
+            [item["skill"] for item in roadmap]
+        )
+
+        progress = list(assessment.values())
 
     total_skills = len(progress)
 

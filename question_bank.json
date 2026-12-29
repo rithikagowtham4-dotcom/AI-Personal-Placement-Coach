@@ -1030,5 +1030,45 @@
     "difficulty": "medium",
     "expected_answer": "A vector database stores vector embeddings and supports similarity search, often using nearest-neighbor methods. A semantic search system converts content and queries into embeddings and retrieves items with similar vector representations.",
     "explanation": "Vector databases retrieve semantically similar items based on embeddings rather than only exact keyword matches."
+  },
+  {
+    "skill": "Statistics",
+    "question": "What is the difference between mean and median?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "The mean is the sum of values divided by the number of values. The median is the middle value after sorting the data.",
+    "explanation": "The mean is the sum of values divided by the number of values. The median is the middle value after sorting the data."
+  },
+  {
+    "skill": "Statistics",
+    "question": "What is standard deviation?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Standard deviation measures how spread out values are around their mean.",
+    "explanation": "Standard deviation measures how spread out values are around their mean."
+  },
+  {
+    "skill": "Statistics",
+    "question": "What is the difference between population and sample?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A population is the entire group of interest, while a sample is a subset selected from that population.",
+    "explanation": "A population is the entire group of interest, while a sample is a subset selected from that population."
+  },
+  {
+    "skill": "Statistics",
+    "question": "What is the difference between correlation and causation?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "Correlation describes an association between variables, whereas causation means one variable directly influences another.",
+    "explanation": "Correlation describes an association between variables, whereas causation means one variable directly influences another."
+  },
+  {
+    "skill": "Statistics",
+    "question": "What is a null hypothesis?",
+    "question_type": "technical",
+    "difficulty": "easy",
+    "expected_answer": "A null hypothesis is a default statistical assumption, often stating that there is no effect or no difference.",
+    "explanation": "A null hypothesis is a default statistical assumption, often stating that there is no effect or no difference."
   }
 ]

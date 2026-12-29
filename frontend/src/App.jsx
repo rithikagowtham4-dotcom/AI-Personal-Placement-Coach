@@ -66,6 +66,7 @@ const ROLE_OPTIONS = [
 ];
 
 const PRACTICE_SKILLS = [
+  "Statistics",
   "Python",
   "SQL",
   "NumPy",
@@ -380,8 +381,6 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [readiness, setReadiness] = useState(null);
   const [progress, setProgress] = useState([]);
-  const [savingSkill, setSavingSkill] = useState(null);
-  const [roadmapMessage, setRoadmapMessage] = useState("");
 
   const [roadmap, setRoadmap] = useState([]);
   const [skillGap, setSkillGap] = useState(null);
@@ -502,82 +501,6 @@ export default function App() {
   useEffect(() => {
     loadDashboard();
   }, [loadDashboard]);
-
-  // Save selected target role in the student profile.
-  const updateSkillProgress = async (skill, status) => {
-    const percentages = {
-      not_started: 0,
-      in_progress: 50,
-      completed: 100,
-    };
-
-    const percentage = percentages[status];
-    const oldRoadmap = roadmap;
-    const oldProgress = progress;
-
-    setSavingSkill(skill);
-    setRoadmapMessage(`Saving ${skill}...`);
-
-    // Update the screen immediately.
-    const updateItems = (items) =>
-      items.map((item) =>
-        item.skill === skill
-          ? { ...item, status, completion_percentage: percentage }
-          : item
-      );
-
-    setRoadmap(updateItems);
-    setProgress(updateItems);
-
-    try {
-      const response = await authFetch(
-        `${API}/skills/progress/${studentId}/${encodeURIComponent(skill)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            status,
-            completion_percentage: percentage,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Unable to save progress.");
-      }
-
-      // Refresh roadmap without hiding the whole dashboard.
-      const updatedRoadmap = await apiGet(
-        `/skills/roadmap/${studentId}`
-      );
-
-      const freshItems = getArray(
-        updatedRoadmap,
-        ["roadmap", "skills", "items"]
-      );
-
-      const mergedItems = freshItems.map((item) =>
-        item.skill?.toLowerCase() === skill.toLowerCase()
-          ? {
-              ...item,
-              status: data.status,
-              completion_percentage: Number(data.completion_percentage),
-            }
-          : item
-      );
-
-      setRoadmap(mergedItems);
-      setRoadmapMessage(`Saved: ${skill} is now ${data.completion_percentage}% complete.`);
-    } catch (err) {
-      setRoadmap(oldRoadmap);
-      setProgress(oldProgress);
-      setRoadmapMessage(`Could not save ${skill}: ${err.message}`);
-    } finally {
-      setSavingSkill(null);
-    }
-  };
 
   const saveTargetRole = async () => {
     if (!profile) {
@@ -1716,28 +1639,6 @@ export default function App() {
                         </div>
 
                         <ProgressBar value={percent} />
-                        <select
-                          aria-label={`Update progress for ${skill}`}
-                          value={status}
-                          disabled={savingSkill !== null}
-                          onChange={(event) =>
-                            updateSkillProgress(skill, event.target.value)
-                          }
-                          style={{
-                            ...styles.input,
-                            marginTop: 10,
-                            maxWidth: 180,
-                          }}
-                        >
-                          <option value="not_started">Not started ? 0%</option>
-                          <option value="in_progress">In progress ? 50%</option>
-                          <option value="completed">Completed ? 100%</option>
-                        </select>
-
-                        {savingSkill === skill && (
-                          <p style={styles.smallText}>Saving...</p>
-                        )}
-
 
                         <p
                           style={{
