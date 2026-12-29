@@ -381,6 +381,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [readiness, setReadiness] = useState(null);
   const [progress, setProgress] = useState([]);
+  const [roadmapMessage, setRoadmapMessage] = useState("");
 
   const [roadmap, setRoadmap] = useState([]);
   const [skillGap, setSkillGap] = useState(null);
